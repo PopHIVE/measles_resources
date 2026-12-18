@@ -426,7 +426,7 @@ footer a{color:#fff}
       <summary>Sources &amp; methodology</summary>
       <p class="note">
         Case data: Johns Hopkins University <a href="https://publichealth.jhu.edu/ivac/measles-tracker" target="_blank" rel="noopener">U.S. Measles Tracker</a> (International Vaccine Access Center and Center for Systems Science and Engineering; data repository: <a href="https://github.com/CSSEGISandData/measles_data" target="_blank" rel="noopener">CSSEGISandData/measles_data</a>, CC BY 4.0).
-        State case counts come from the state table in the <a href="https://speakerdeck.com/ysph_vmoc" target="_blank" rel="noopener">Yale Measles Reports</a> (<a href="https://github.com/PopHIVE/VMOC_Measles/blob/main/data/tables/us_state_cases_by_report.csv" target="_blank" rel="noopener"><code>us_state_cases_by_report.csv</code></a>), which records each state's cumulative cases since January 2025 in every weekly report. Counts for a period are the difference in cumulative cases between the selected report and the report 1 week (past week) or 4 weeks (past 4 weeks) earlier.
+        State case counts come from the state table in the <a href="https://speakerdeck.com/ysph_vmoc" target="_blank" rel="noopener">Yale Measles Reports</a> (<a href="https://github.com/PopHIVE/VMOC_Measles/blob/main/data/tables/us_state_cases_combined.csv" target="_blank" rel="noopener"><code>us_state_cases_combined.csv</code></a>), which records each state's cumulative cases since January 2025 in every weekly report. When a state health department's own count is newer than the latest report, the current total is the report's 2025 count plus the department's 2026 count. Counts for a period are the difference in cumulative cases between the selected report and the report 1 week (past week) or 4 weeks (past 4 weeks) earlier.
         A state receives an info icon when the state has dose 0 guidance in the <a href="https://github.com/PopHIVE/measles_resources/blob/main/data/json/dose0_guidance/dose0_summary_table.json" target="_blank" rel="noopener">Yale Measles Reports dose 0 summary table</a> or any county within it has a cited public health advisory in <a href="https://github.com/PopHIVE/measles_resources/blob/main/data/json/dose0_guidance/dose0_summary_table.json" target="_blank" rel="noopener">dose 0 summary table</a> (each claim links directly to its official health department publication).
         State situation briefs load live from the <a href="https://speakerdeck.com/ysph_vmoc" target="_blank" rel="noopener">Yale Measles Reports</a> (<a href="https://github.com/PopHIVE/VMOC_Measles/tree/main/data/json/reports" target="_blank" rel="noopener"><code>PopHIVE/VMOC_Measles</code></a>).
         Clicking an info icon filters the table to that state's total, Yale Measles Report brief, and cited guidance.
@@ -539,7 +539,7 @@ const VMOC_GH_REPORTS = 'https://github.com/PopHIVE/VMOC_Measles/blob/main/data/
 const SRC = {
   topo: 'https://cdn.jsdelivr.net/npm/us-atlas@3.0.1/counties-albers-10m.json',
   cases: INGEST + 'bundle_measles/dist/measles_county.parquet', // JHU rows: source == JHU_SOURCE
-  vmocStateCases: VMOC_RAW + 'data/tables/us_state_cases_by_report.csv',
+  vmocStateCases: VMOC_RAW + 'data/tables/us_state_cases_combined.csv',
   kg: INGEST + 'bundle_childhood_immunizations/dist/wapo_vax_counties.parquet',
   manifest: VMOC_RAW + 'raw/manifest.csv',
   vmocReports: VMOC_RAW + 'data/json/reports/',
@@ -878,12 +878,37 @@ function caseModel(countyRows, vmocCsv) {
     if (/^\d{5}$/.test(g) && t && Number.isFinite(v)) recs.push({g, t, v: Math.max(0, v)});
   }
   // State series: cumulative cases per Yale Measles Report, by report date.
-  const stRows = d3.csvParse(vmocCsv).filter(r => /^\d{4}-\d{2}-\d{2}$/.test(r.report_date || '') && /^\d{2}$/.test(r.fips || ''));
+  const isDay = s => /^\d{4}-\d{2}-\d{2}$/.test(s || '');
+  const num = x => (x === '' || x == null) ? NaN : Number(x);
+  const all = d3.csvParse(vmocCsv).filter(r => /^\d{2}$/.test(r.fips || ''));
+  const stRows = all.filter(r => r.source === 'vmoc_brief' && isDay(r.report_date));
+  const weeks = [...new Set(stRows.map(r => r.report_date))].sort();
+  const lastWeek = weeks[weeks.length - 1];
   const byState = new Map();
   for (const [st, rows] of d3.group(stRows, r => r.fips)) {
     byState.set(st, rows.map(r => ({t: r.report_date, cum: Number(r.cases_cumulative) || 0})).sort((a, b) => d3.ascending(a.t, b.t)));
   }
-  const weeks = [...new Set(stRows.map(r => r.report_date))].sort();
+  // Direct state-scraper rows (dated by as_of_date, 2026 counts only) are often newer than the latest Yale report.
+  // When a state's newest scraper row is dated after its latest Yale report, use it as the current total:
+  // the Yale report's 2025 count + the scraper's 2026 count. It is placed at that date, or at the latest
+  // report week if newer, after the Yale point so it takes precedence there.
+  for (const [st, rows] of d3.group(all.filter(r => r.source === 'direct_scraper' && isDay(r.as_of_date) && Number.isFinite(num(r.cases_2026_confirmed))), r => r.fips)) {
+    const arr = byState.get(st);
+    const yLast = arr && arr.length ? arr[arr.length - 1] : null;
+    const newest = rows.sort((a, b) => d3.ascending(a.as_of_date, b.as_of_date))[rows.length - 1];
+    if (yLast && newest.as_of_date <= yLast.t) continue;
+    // Yale 2025 count from the state's latest Yale row (cumulative − 2026, else its 2025 column), else the scraper's own.
+    const yRow = stRows.filter(r => r.fips === st).sort((a, b) => d3.ascending(a.report_date, b.report_date)).pop();
+    const y25 = yRow && Number.isFinite(num(yRow.cases_cumulative)) && Number.isFinite(num(yRow.cases_2026_confirmed))
+      ? num(yRow.cases_cumulative) - num(yRow.cases_2026_confirmed)
+      : yRow && Number.isFinite(num(yRow.cases_2025_confirmed)) ? num(yRow.cases_2025_confirmed)
+      : Number.isFinite(num(newest.cases_2025_confirmed)) ? num(newest.cases_2025_confirmed) : 0;
+    const cum = y25 + num(newest.cases_2026_confirmed);
+    const t = lastWeek && newest.as_of_date > lastWeek ? lastWeek : newest.as_of_date;
+    if (!byState.has(st)) byState.set(st, []);
+    byState.get(st).push({t, cum, scraper: true});
+    byState.get(st).sort((a, b) => d3.ascending(a.t, b.t) || d3.ascending(!!a.scraper, !!b.scraper));
+  }
   return {
     weeks,
     byCounty: d3.rollup(recs, v => d3.sum(v, r => r.v), r => r.g, r => r.t),
