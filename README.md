@@ -14,7 +14,7 @@ A single static page, `dist/index.html` (logos in `dist/logos/`), with:
 
 The page fetches most data from GitHub each time it opens, so it updates when the source repos update. Curated state and county early-MMR health advisories are written by hand in `dist/data/health_alerts.js`, which the page loads (`dist/index.html` references `dist/data/health_alerts.js`). `dist/data/health_alerts.csv` is a hand-maintained copy for review and citation links; the page does not read it, so update both files together. `data/` sits at the repo root and is only copied into `dist/` at deploy time. To preview locally, copy `data/` into `dist/data/` (don't commit that copy) and serve `dist/` with a static server.
 
-A scheduled workflow (`.github/workflows/fetch_dose0_guidance.yml`, running `scripts/fetch_dose0_guidance.py`) fetches the dose-0 guidance files into `raw/dose0_guidance/` and `dist/data/json/dose0_guidance/`.
+Dose-0 state guidance lives in `dist/data/json/dose0_guidance/dose0_summary_table_web.json`, which the page loads. It is updated through the web edit form (see the end of this file), and each edit arrives as a pull request.
 
 ## Data loaded at page view
 
@@ -75,4 +75,4 @@ Cleaning applied to both coverage maps:
 Connecticut kindergarten MMR coverage in `wapo_vax_counties.parquet` is reported for Connecticut's 9 modern planning regions (`09110`–`09190`, adopted as Census county equivalents in 2022), whereas `us-atlas@3.0.1/counties-albers-10m.json` uses the 8 historical county polygons (`09001`–`09015`). Because none of Connecticut's 169 municipalities is split across either boundary set, `dist/index.html` maps planning-region kindergarten rates onto the 8 county polygons using exact 2020 Census town-population weights (saved for reference in `dist/data/ct_crosswalk.csv`, built from the [CTData Collaborative 2022 Crosswalk](https://github.com/CT-Data-Collaborative/2022-tract-crosswalk) and [U.S. Census Bureau subcounty population data](https://www2.census.gov/programs-surveys/popest/datasets/2020-2023/cities/totals/sub-est2023_9.csv)). Hovering any Connecticut county on the kindergarten map displays both the weighted county MMR rate and its constituent planning regions and population shares. (Connecticut's state case total is read directly from `measles_state.parquet`, and `CT_PLANNING_REGIONS` also labels any planning-region codes in `measles_county.parquet`.)
 
 
-#Updates to the
+Edits submitted by approved users via https://measles-edit.daniel-weinberger.workers.dev/
