@@ -73,3 +73,6 @@ Cleaning applied to both coverage maps:
 ## Connecticut planning-region to county crosswalk
 
 Connecticut kindergarten MMR coverage in `wapo_vax_counties.parquet` is reported for Connecticut's 9 modern planning regions (`09110`–`09190`, adopted as Census county equivalents in 2022), whereas `us-atlas@3.0.1/counties-albers-10m.json` uses the 8 historical county polygons (`09001`–`09015`). Because none of Connecticut's 169 municipalities is split across either boundary set, `dist/index.html` maps planning-region kindergarten rates onto the 8 county polygons using exact 2020 Census town-population weights (saved for reference in `dist/data/ct_crosswalk.csv`, built from the [CTData Collaborative 2022 Crosswalk](https://github.com/CT-Data-Collaborative/2022-tract-crosswalk) and [U.S. Census Bureau subcounty population data](https://www2.census.gov/programs-surveys/popest/datasets/2020-2023/cities/totals/sub-est2023_9.csv)). Hovering any Connecticut county on the kindergarten map displays both the weighted county MMR rate and its constituent planning regions and population shares. (Connecticut's state case total is read directly from `measles_state.parquet`, and `CT_PLANNING_REGIONS` also labels any planning-region codes in `measles_county.parquet`.)
+
+
+#Updates to the

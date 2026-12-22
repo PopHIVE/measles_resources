@@ -8,3 +8,5 @@ desktop.ini
 .claude/
 .vscode/
 .wrangler/cache/wrangler-account.json
+.wrangler/cache/pages.json
+dist/measles_resources_TEST.code-workspace

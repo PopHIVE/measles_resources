@@ -394,7 +394,7 @@ footer a{color:#fff}
       </div>
       <div class="controls map-legend">
         <div class="rule-key" aria-label="Info icon rule">
-          <span><strong>Map icons:</strong> <svg width="14" height="13" viewBox="-12 -12 24 24" aria-hidden="true" style="vertical-align:-1px"><circle r="10.5" fill="#ffc232" stroke="#00356b" stroke-width="1.8"/><circle cx="0" cy="-4.6" r="1.4" fill="#00356b"/><rect x="-1.15" y="-1.6" width="2.3" height="7.6" rx="1.1" fill="#00356b"/></svg> state flagged for a cited <a href="https://github.com/PopHIVE/measles_resources/blob/main/dist/data/json/dose0_guidance/dose0_summary_table.json" target="_blank" rel="noopener">state or county advisory</a> on early MMR (dose 0)</span>
+          <span><strong>Map icons:</strong> <svg width="14" height="13" viewBox="-12 -12 24 24" aria-hidden="true" style="vertical-align:-1px"><circle r="10.5" fill="#ffc232" stroke="#00356b" stroke-width="1.8"/><circle cx="0" cy="-4.6" r="1.4" fill="#00356b"/><rect x="-1.15" y="-1.6" width="2.3" height="7.6" rx="1.1" fill="#00356b"/></svg> state flagged for a cited <a href="https://github.com/PopHIVE/measles_resources/blob/main/dist/data/json/dose0_guidance/dose0_summary_table_web.json" target="_blank" rel="noopener">state or county advisory</a> on early MMR (dose 0)</span>
         </div>
         <div class="rule-key" aria-label="Icon definitions" style="display:block;flex-basis:100%">
           <p style="margin:0 0 6px">A state receives an icon when a state or local public health agency issues communication recommending or advising an early MMR dose (&ldquo;dose zero&rdquo;) for infants 6&ndash;11 months due to a measles outbreak. The recommendation must cover one of the following:</p>
@@ -616,7 +616,8 @@ const NODATA = '#e2e2e2';
 // State AND county guidance both come from the VMOC_Measles dose-0 summary table (built from the Google Doc).
 // County alerts are derived from the counties named in each state's guidance text and links.
 let RAW_ALERTS = [];
-const DOSE0_URLS = ['data/json/dose0_guidance/dose0_summary_table.json', 'https://raw.githubusercontent.com/PopHIVE/measles_resources/main/dist/data/json/dose0_guidance/dose0_summary_table.json'];
+const DOSE0_FILE = 'dose0_guidance/dose0_summary_table_web.json';   // written by the web edit form (PR-merged)
+const DOSE0_URLS = ['data/json/' + DOSE0_FILE, 'https://raw.githubusercontent.com/PopHIVE/measles_resources/main/dist/data/json/' + DOSE0_FILE];
 // Date of the last commit that touched a file (GitHub API); '' if unavailable.
 async function lastCommitDate(repo, path) {
   try {
@@ -626,7 +627,7 @@ async function lastCommitDate(repo, path) {
   } catch (e) { return ''; }
 }
 function showGuidanceDate() {
-  lastCommitDate('PopHIVE/measles_resources', 'dist/data/json/dose0_guidance/dose0_summary_table.json')
+  lastCommitDate('PopHIVE/measles_resources', 'dist/data/json/' + DOSE0_FILE)
     .then(d => { $('guid-upd').textContent = d ? fmtDate(d) : 'unavailable'; });
 }
 async function loadStateGuidance() {
@@ -869,7 +870,7 @@ const tipRow = (k, v) => `<div class="row"><span>${esc(k)}</span><span>${esc(v)}
 // ---------------------------------------------------------------------------
 const CITE = {
   jhuTracker: 'https://publichealth.jhu.edu/ivac/measles-tracker',
-  alertsCsv: 'https://github.com/PopHIVE/measles_resources/blob/main/dist/data/json/dose0_guidance/dose0_summary_table.json',
+  alertsCsv: 'https://github.com/PopHIVE/measles_resources/blob/main/dist/data/json/dose0_guidance/dose0_summary_table_web.json',
   vmocDeck: 'https://speakerdeck.com/ysph_vmoc',
   vmocRepo: 'https://github.com/PopHIVE/VMOC_Measles/tree/main/data/json/reports',
 };
@@ -963,7 +964,7 @@ function computeSnapshot(T) {
     const level = !lvlAlert ? null : lvlAlert.guidance_level === 'Statewide' ? 'statewide' : /pre-?emptive/i.test(lvlAlert.guidance_level) ? 'preemptive' : lvlAlert.guidance_level ? 'limited' : 'none';
     const topline = lvlAlert ? lvlAlert.topline : '';
     const hasAlert = stAlerts.length > 0 || coAlerts.length > 0;
-    const flagged = stAlerts.length > 0; // only states listed in dose0_summary_table get an icon
+    const flagged = stAlerts.length > 0; // only states listed in dose0_summary_table_web get an icon
     states.set(st, {
       st, name: stName(st), n1, n4, cum,
       highCases, hasAlert, flagged, level, topline, gLevel: lvlAlert ? lvlAlert.guidance_level : '',
