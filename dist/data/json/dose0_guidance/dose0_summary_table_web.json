@@ -55,9 +55,10 @@
     },
     {
       "state": "Maryland",
+      "state_fips": "24",
       "guidance_level": "Conditional",
       "when_to_offer_dose_zero": "Consider for infants living in or visiting outbreak areas: Baltimore City or the counties of Cecil, Charles and St. Mary’s.",
-      "when_to_offer_dose_zero_md": "Consider for infants living in or visiting [outbreak areas](https://health.maryland.gov/phpa/oideor/immun/pages/measles.aspx/): Baltimore City or the counties of Cecil, Charles and [St. Mary’s](https://smchd.org/health-topics/infectious-disease/measles/).",
+      "when_to_offer_dose_zero_md": "Consider for infants living in or visiting outbreak areas: Baltimore City or the counties of Cecil, Charles and [St. Mary’s](https://smchd.org/health-topics/infectious-disease/measles/).",
       "guidance_url": "https://health.maryland.gov/newsroom/Pages/Maryland-issues-notification-of-possible-measles-exposure-from-person-who-visited-state-while-infectious.aspx",
       "guidance_link_text": "Maryland",
       "supporting_url": "https://health.maryland.gov/phpa/oideor/immun/pages/measles.aspx/",
@@ -77,13 +78,33 @@
           "text": "St. Mary’s",
           "url": "https://smchd.org/health-topics/infectious-disease/measles/"
         }
+      ],
+      "counties": [
+        {
+          "fips": "24005",
+          "name": "Baltimore"
+        },
+        {
+          "fips": "24015",
+          "name": "Cecil"
+        },
+        {
+          "fips": "24017",
+          "name": "Charles"
+        },
+        {
+          "fips": "24037",
+          "name": "St. Mary's",
+          "url": "https://smchd.org/health-topics/infectious-disease/measles/"
+        }
       ]
     },
     {
       "state": "Michigan",
+      "state_fips": "26",
       "guidance_level": "Targeted",
-      "when_to_offer_dose_zero": "Recommended for 6 to 11 month infants who have regular or planned contact with a family or social network affected by current measles outbreak in Counties with Contained Outbreak. Contained outbreak counties include:  Branch, Berrien, Calhoun, Mecosta, St. Joseph In counties with Community Transmission, all infants ages 6 through 11 months are recommended to receive an early dose of the MMR. .",
-      "when_to_offer_dose_zero_md": "Recommended for 6 to 11 month infants who have regular or planned contact with a family or social network affected by current measles outbreak in Counties with Contained Outbreak.\n[Contained outbreak counties include](https://mdhhstableau-public.michigan.gov/views/MeaslesTrackingDashboardv2/Forproviders?%3Aembed=y&%3AisGuestRedirectFromVizportal=y):  Branch, Berrien, Calhoun, Mecosta, St. Joseph\nIn counties with Community Transmission, all infants ages 6 through 11 months are recommended to receive an early dose of the MMR. .",
+      "when_to_offer_dose_zero": "Recommended for 6 to 11 month infants who have regular or planned contact with a family or social network affected by current measles outbreak in Counties with Contained Outbreak:  Branch, Berrien, Calhoun, Mecosta, St. Joseph\nIn counties with Community Transmission, all infants ages 6 through 11 months are recommended to receive an early dose of the MMR.",
+      "when_to_offer_dose_zero_md": "Recommended for 6 to 11 month infants who have regular or planned contact with a family or social network affected by current measles outbreak in Counties with Contained Outbreak:  Branch, Berrien, Calhoun, Mecosta, St. Joseph\nIn counties with Community Transmission, all infants ages 6 through 11 months are recommended to receive an early dose of the MMR.",
       "guidance_url": "https://www.michigan.gov/mdhhs/adult-child-serv/childrenfamilies/immunizations/measlesupdates",
       "guidance_link_text": "Michigan",
       "supporting_url": "https://mdhhstableau-public.michigan.gov/views/MeaslesTrackingDashboardv2/Forproviders?%3Aembed=y&%3AisGuestRedirectFromVizportal=y",
@@ -99,13 +120,36 @@
           "text": "Contained outbreak counties include",
           "url": "https://mdhhstableau-public.michigan.gov/views/MeaslesTrackingDashboardv2/Forproviders?%3Aembed=y&%3AisGuestRedirectFromVizportal=y"
         }
+      ],
+      "counties": [
+        {
+          "fips": "26023",
+          "name": "Branch"
+        },
+        {
+          "fips": "26021",
+          "name": "Berrien"
+        },
+        {
+          "fips": "26025",
+          "name": "Calhoun"
+        },
+        {
+          "fips": "26107",
+          "name": "Mecosta"
+        },
+        {
+          "fips": "26149",
+          "name": "St. Joseph"
+        }
       ]
     },
     {
       "state": "Minnesota",
+      "state_fips": "27",
       "guidance_level": "Targeted",
-      "when_to_offer_dose_zero": "A \"dose 0\" may be appropriate for infants 6–11 months at higher risk of exposure, such as international travel, long-distance travel within the U.S., or living in or traveling to outbreak areas.Outbreak areas: Todd County",
-      "when_to_offer_dose_zero_md": "A \"dose 0\" may be appropriate for infants 6–11 months at higher risk of exposure, such as international travel, long-distance travel within the U.S., or living in or traveling to outbreak areas.\n[Outbreak areas:](https://content.govdelivery.com/accounts/MNMDH/bulletins/436aa19) Todd County",
+      "when_to_offer_dose_zero": "A \"dose 0\" may be appropriate for infants 6–11 months at higher risk of exposure, such as international travel, long-distance travel within the U.S., or living in or traveling to outbreak areas. Outbreak areas: Todd County",
+      "when_to_offer_dose_zero_md": "A \"dose 0\" may be appropriate for infants 6–11 months at higher risk of exposure, such as international travel, long-distance travel within the U.S., or living in or traveling to outbreak areas. Outbreak areas: Todd County",
       "guidance_url": null,
       "guidance_link_text": null,
       "supporting_url": "https://content.govdelivery.com/accounts/MNMDH/bulletins/436aa19",
@@ -116,13 +160,21 @@
           "text": "Outbreak areas:",
           "url": "https://content.govdelivery.com/accounts/MNMDH/bulletins/436aa19"
         }
+      ],
+      "counties": [
+        {
+          "fips": "27153",
+          "name": "Todd",
+          "url": "https://content.govdelivery.com/accounts/MNMDH/bulletins/436aa19"
+        }
       ]
     },
     {
       "state": "New York",
+      "state_fips": "36",
       "guidance_level": "Targeted",
-      "when_to_offer_dose_zero": "Early dose recommended for infants living in an outbreak area, including Jefferson County and Tompkins County. These recommendations do not currently apply to New York City.",
-      "when_to_offer_dose_zero_md": "Early dose recommended for infants living in [an outbreak area](https://www.health.ny.gov/diseases/communicable/measles/data.htm), including [Jefferson County](https://www.jeffersoncountyny.gov/media/Public%20Health/Press%20Releases/2026/111026%20Early%20Dose%20of%20MMR%20Vaccine.pdf#page=1) and [Tompkins](https://www.tompkinscountyny.gov/All-Departments/Whole-Health/Whole-Health-Press-Room/2026-11-November/MMR-at-6-months)[County](https://www.tompkinscountyny.gov/All-Departments/Whole-Health/Whole-Health-Press-Room/2026-11-November/MMR-at-6-months).\nThese recommendations do not currently apply to New York City.",
+      "when_to_offer_dose_zero": "Early dose recommended for infants living in an outbreak area, including Jefferson County and Tompkins County.\nThese recommendations do not currently apply to New York City.",
+      "when_to_offer_dose_zero_md": "Early dose recommended for infants living in an outbreak area, including Jefferson County and Tompkins County.\nThese recommendations do not currently apply to New York City.",
       "guidance_url": "https://www.health.ny.gov/diseases/communicable/measles/providers/docs/2026-11-10_health_advisory.pdf#page=2",
       "guidance_link_text": "New York",
       "supporting_url": "https://www.health.ny.gov/diseases/communicable/measles/data.htm",
@@ -137,34 +189,37 @@
         {
           "text": "an outbreak area",
           "url": "https://www.health.ny.gov/diseases/communicable/measles/data.htm"
+        }
+      ],
+      "counties": [
+        {
+          "fips": "36109",
+          "name": "Tompkins",
+          "url": "https://www.tompkinscountyny.gov/All-Departments/Whole-Health/Whole-Health-Press-Room/2026-11-November/MMR-at-6-months"
         },
         {
-          "text": "Jefferson County",
+          "fips": "36045",
+          "name": "Jefferson",
           "url": "https://www.jeffersoncountyny.gov/media/Public%20Health/Press%20Releases/2026/111026%20Early%20Dose%20of%20MMR%20Vaccine.pdf#page=1"
-        },
-        {
-          "text": "Tompkins",
-          "url": "https://www.tompkinscountyny.gov/All-Departments/Whole-Health/Whole-Health-Press-Room/2026-11-November/MMR-at-6-months"
-        },
-        {
-          "text": "County",
-          "url": "https://www.tompkinscountyny.gov/All-Departments/Whole-Health/Whole-Health-Press-Room/2026-11-November/MMR-at-6-months"
         }
       ]
     },
     {
       "state": "Ohio",
+      "state_fips": "39",
       "guidance_level": "Targeted",
       "when_to_offer_dose_zero": "Columbus Public Health, Franklin County Public Health, and Nationwide Children’s Hospital Advise Clinicians to Consider Early MMR Dosing for Children",
-      "when_to_offer_dose_zero_md": "[Columbus Public Health](https://columbusmedicalassociation.org/blogpost/2163205/522587/Nationwide-Children-s-Hospital-Columbus-Public-Health-and-Franklin-County-Public-Health-Advise-Clinicians-to-Consider-Early-MMR-Dosing-for-Children), Franklin County Public Health, and Nationwide Children’s Hospital Advise Clinicians to Consider Early MMR Dosing for Children",
+      "when_to_offer_dose_zero_md": "Columbus Public Health, Franklin County Public Health, and Nationwide Children’s Hospital Advise Clinicians to Consider Early MMR Dosing for Children",
       "guidance_url": null,
       "guidance_link_text": null,
-      "supporting_url": "https://columbusmedicalassociation.org/blogpost/2163205/522587/Nationwide-Children-s-Hospital-Columbus-Public-Health-and-Franklin-County-Public-Health-Advise-Clinicians-to-Consider-Early-MMR-Dosing-for-Children",
-      "supporting_link_text": "Columbus Public Health",
+      "supporting_url": null,
+      "supporting_link_text": null,
       "guidance_links": [],
-      "supporting_links": [
+      "supporting_links": [],
+      "counties": [
         {
-          "text": "Columbus Public Health",
+          "fips": "39049",
+          "name": "Franklin",
           "url": "https://columbusmedicalassociation.org/blogpost/2163205/522587/Nationwide-Children-s-Hospital-Columbus-Public-Health-and-Franklin-County-Public-Health-Advise-Clinicians-to-Consider-Early-MMR-Dosing-for-Children"
         }
       ]
@@ -188,6 +243,7 @@
     },
     {
       "state": "Pennsylvania",
+      "state_fips": "42",
       "guidance_level": "Targeted",
       "when_to_offer_dose_zero": "Recommend for residents of or visitors to counties the state flags for sustained community transmission: Blair, Centre, Chester, Clarion, Clinton, Dauphin, Franklin, Indiana, Jefferson, Juniata, Lancaster, Lycoming, Mercer, Mifflin, Snyder, Union, Warren, York",
       "when_to_offer_dose_zero_md": "Recommend for residents of or visitors to [counties the state flags](https://www.pa.gov/agencies/health/newsroom/pa-department-of-health-confirms-two-additional-measles-associat) for sustained community transmission: Blair, Centre, Chester, Clarion, Clinton, Dauphin, Franklin, Indiana, Jefferson, Juniata, Lancaster, Lycoming, Mercer, Mifflin, Snyder, Union, Warren, York",
@@ -205,6 +261,80 @@
         {
           "text": "counties the state flags",
           "url": "https://www.pa.gov/agencies/health/newsroom/pa-department-of-health-confirms-two-additional-measles-associat"
+        }
+      ],
+      "counties": [
+        {
+          "fips": "42027",
+          "name": "Centre"
+        },
+        {
+          "fips": "42013",
+          "name": "Blair"
+        },
+        {
+          "fips": "42029",
+          "name": "Chester"
+        },
+        {
+          "fips": "42031",
+          "name": "Clarion"
+        },
+        {
+          "fips": "42035",
+          "name": "Clinton"
+        },
+        {
+          "fips": "42043",
+          "name": "Dauphin"
+        },
+        {
+          "fips": "42055",
+          "name": "Franklin"
+        },
+        {
+          "fips": "42063",
+          "name": "Indiana"
+        },
+        {
+          "fips": "42065",
+          "name": "Jefferson"
+        },
+        {
+          "fips": "42067",
+          "name": "Juniata"
+        },
+        {
+          "fips": "42071",
+          "name": "Lancaster"
+        },
+        {
+          "fips": "42081",
+          "name": "Lycoming"
+        },
+        {
+          "fips": "42085",
+          "name": "Mercer"
+        },
+        {
+          "fips": "42087",
+          "name": "Mifflin"
+        },
+        {
+          "fips": "42109",
+          "name": "Snyder"
+        },
+        {
+          "fips": "42119",
+          "name": "Union"
+        },
+        {
+          "fips": "42123",
+          "name": "Warren"
+        },
+        {
+          "fips": "42133",
+          "name": "York"
         }
       ]
     },
@@ -227,6 +357,7 @@
     },
     {
       "state": "Vermont",
+      "state_fips": "50",
       "guidance_level": "Conditional",
       "when_to_offer_dose_zero": "Orleans County residents may receive an early dose after discussion with a clinician.",
       "when_to_offer_dose_zero_md": "Orleans County residents may receive an early dose after discussion with a clinician.",
@@ -240,10 +371,17 @@
           "url": "https://www.healthvermont.gov/disease-control/measles"
         }
       ],
-      "supporting_links": []
+      "supporting_links": [],
+      "counties": [
+        {
+          "fips": "50019",
+          "name": "Orleans"
+        }
+      ]
     },
     {
       "state": "Virginia",
+      "state_fips": "51",
       "guidance_level": "Targeted",
       "when_to_offer_dose_zero": "Recommend for infants living in or visiting Buckingham, Charlotte, Cumberland, Franklin or Pittsylvania County.",
       "when_to_offer_dose_zero_md": "Recommend for infants living in or visiting Buckingham, Charlotte, Cumberland, Franklin or Pittsylvania County.",
@@ -257,7 +395,29 @@
           "url": "https://www.vdh.virginia.gov/clinicians/clinician-letters/measles-outbreak-and-early-measles-vaccination-recommendations/"
         }
       ],
-      "supporting_links": []
+      "supporting_links": [],
+      "counties": [
+        {
+          "fips": "51029",
+          "name": "Buckingham"
+        },
+        {
+          "fips": "51037",
+          "name": "Charlotte"
+        },
+        {
+          "fips": "51049",
+          "name": "Cumberland"
+        },
+        {
+          "fips": "51620",
+          "name": "Franklin"
+        },
+        {
+          "fips": "51143",
+          "name": "Pittsylvania"
+        }
+      ]
     },
     {
       "state": "Wisconsin",
@@ -283,6 +443,7 @@
     },
     {
       "state": "Wyoming",
+      "state_fips": "56",
       "guidance_level": "Targeted",
       "when_to_offer_dose_zero": "Recommend for infants living in Weston County while the outbreak continues.",
       "when_to_offer_dose_zero_md": "Recommend for infants living in [Weston County](https://health.wyo.gov/measles-outbreak-confirmed-in-weston-county/) while the outbreak continues.",
@@ -300,6 +461,12 @@
         {
           "text": "Weston County",
           "url": "https://health.wyo.gov/measles-outbreak-confirmed-in-weston-county/"
+        }
+      ],
+      "counties": [
+        {
+          "fips": "56045",
+          "name": "Weston"
         }
       ]
     }
