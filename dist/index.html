@@ -1203,6 +1203,9 @@ function parseVmocReport(d, manifestRow) {
     if (matchedSt) {
       const rec = ensureRec(matchedSt);
       if (!rec.spotlightSlides.includes(sl.slide_number)) rec.spotlightSlides.push(sl.slide_number);
+      // Newer reports date each state slide with an "AS OF 22 DEC 2026" line.
+      const asOf = txt.match(/^\s*AS OF\s+(\d{1,2}\s+[A-Z]{3,9}\s+202\d)/im);
+      if (asOf && !rec.dataCurrent) rec.dataCurrent = asOf[1];
       for (const ns of (sl.narrative_sections || [])) {
         const h = String(ns.heading || '').toUpperCase().trim();
         const items = cleanVmocItems(ns.content, fullFlat);
@@ -1260,12 +1263,11 @@ async function fetchVmocReportMap(manifestRow) {
 }
 
 let vmocReqSeq = 0;
-async function updateVmocForWeek(T) {
-  if (!VMOC.manifest || !VMOC.manifest.length || !T) return;
+// Briefs always come from the newest reports, even when the case table has not caught up to them yet.
+async function updateVmocBriefs() {
+  if (!VMOC.manifest || !VMOC.manifest.length) return;
   const seq = ++vmocReqSeq;
-  const cutoff = shift(T, 3);
-  const eligible = VMOC.manifest.filter(r => r.report_date <= cutoff);
-  const picked = (eligible.length ? eligible : VMOC.manifest.slice(0, 1)).slice(-3).reverse();
+  const picked = VMOC.manifest.slice(-3).reverse();
   const maps = await Promise.all(picked.map(fetchVmocReportMap));
   if (seq !== vmocReqSeq) return;
 
@@ -1327,7 +1329,7 @@ function renderVmocBlock(v, autoOpen) {
     `<div class="vmoc-head">` +
       `<span class="tag vmoc">Yale Measles Report brief</span>` +
       reportLink +
-      (v.dataCurrent ? `<span>· Data current: ${esc(v.dataCurrent)}</span>` : '') +
+      (v.dataCurrent ? `<span>· Data as of: ${esc(v.dataCurrent)}</span>` : '') +
       (v.isFallbackReport ? `<span>· most recent Yale Measles Reports mention</span>` : '') +
     `</div>` +
     (lead ? `<div class="vmoc-bl">${esc(lead)}</div>` : '') +
@@ -1645,7 +1647,7 @@ function initCases(countyRows, vmocCsv) {
   const through = CM.stateThrough > latestW ? CM.stateThrough : latestW;
   $('week').textContent = fmtDate(through);
   $('cases-upd').textContent = CM.stateThrough > latestW
-    ? ` (latest Yale Measles Report ${fmtDate(latestW)}, plus newer state health department counts)`
+    ? ''
     : ' (Yale Measles Report)';
   $('clear-filter-btn').addEventListener('click', () => {
     caseUI.selectedState = null;
@@ -1653,7 +1655,7 @@ function initCases(countyRows, vmocCsv) {
   });
   caseUI.T = CM.shown[CM.shown.length - 1];
   renderCasesView();
-  updateVmocForWeek(caseUI.T);
+  updateVmocBriefs();
   status('cases-status', '');
   LK.refresh();
 }
@@ -1885,7 +1887,7 @@ function renderLatestBrief(text) {
     .filter(r => r.report_id && /^\d{4}-\d{2}-\d{2}$/.test(r.report_date || ''))
     .sort((a, b) => d3.ascending(a.report_date, b.report_date));
   VMOC.manifest = allRows;
-  if (caseUI.T && GEO) updateVmocForWeek(caseUI.T);
+  if (caseUI.T && GEO) updateVmocBriefs();
 
   const deckRows = allRows.filter(r => /^https:\/\/speakerdeck\.com\//.test(r.source_url || ''));
   if (!deckRows.length) return;
