@@ -1,7 +1,88 @@
 {
   "source_file": "dose0_guidance_google_doc.docx",
-  "n_states": 16,
   "states": [
+    {
+      "state": "Alaska",
+      "state_fips": "02",
+      "guidance_level": "Preemptive",
+      "when_to_offer_dose_zero": "https://health.alaska.gov/media/stglgcpy/akphan_20261210_ongoing-measles-transmission-in-the-united-states.pdf",
+      "when_to_offer_dose_zero_md": "https://health.alaska.gov/media/stglgcpy/akphan_20261210_ongoing-measles-transmission-in-the-united-states.pdf",
+      "guidance_url": "https://health.alaska.gov/media/stglgcpy/akphan_20261210_ongoing-measles-transmission-in-the-united-states.pdf",
+      "guidance_link_text": "Advisory",
+      "supporting_url": null,
+      "supporting_link_text": null,
+      "guidance_links": [
+        {
+          "text": "Advisory",
+          "url": "https://health.alaska.gov/media/stglgcpy/akphan_20261210_ongoing-measles-transmission-in-the-united-states.pdf"
+        }
+      ],
+      "supporting_links": [],
+      "counties": []
+    },
+    {
+      "state": "California",
+      "state_fips": "06",
+      "guidance_level": "Preemptive",
+      "when_to_offer_dose_zero": "https://www.slocounty.ca.gov/departments/slo-health/public-health/forms-documents/for-healthcare-providers/provider-notices/12-14-2026-aap-expands-recommendation-for-early-mmr-vaccination",
+      "when_to_offer_dose_zero_md": "https://www.slocounty.ca.gov/departments/slo-health/public-health/forms-documents/for-healthcare-providers/provider-notices/12-14-2026-aap-expands-recommendation-for-early-mmr-vaccination",
+      "guidance_url": "https://www.slocounty.ca.gov/departments/slo-health/public-health/forms-documents/for-healthcare-providers/provider-notices/12-14-2026-aap-expands-recommendation-for-early-mmr-vaccination",
+      "guidance_link_text": "Advisory",
+      "supporting_url": null,
+      "supporting_link_text": null,
+      "guidance_links": [
+        {
+          "text": "Advisory",
+          "url": "https://www.slocounty.ca.gov/departments/slo-health/public-health/forms-documents/for-healthcare-providers/provider-notices/12-14-2026-aap-expands-recommendation-for-early-mmr-vaccination"
+        }
+      ],
+      "supporting_links": [],
+      "counties": [
+        {
+          "fips": "06079",
+          "name": "San Luis Obispo",
+          "url": "https://www.slocounty.ca.gov/departments/slo-health/public-health/forms-documents/for-healthcare-providers/provider-notices/12-14-2026-aap-expands-recommendation-for-early-mmr-vaccination"
+        }
+      ]
+    },
+    {
+      "state": "Colorado",
+      "state_fips": "08",
+      "guidance_level": "Preemptive",
+      "when_to_offer_dose_zero": "Preemptive guidance",
+      "when_to_offer_dose_zero_md": "Preemptive guidance",
+      "guidance_url": "https://cdphe.colorado.gov/diseases-a-to-z/measles-information",
+      "guidance_link_text": "Guidance",
+      "supporting_url": null,
+      "supporting_link_text": null,
+      "guidance_links": [
+        {
+          "text": "Guidance",
+          "url": "https://cdphe.colorado.gov/diseases-a-to-z/measles-information"
+        }
+      ],
+      "supporting_links": [],
+      "counties": []
+    },
+    {
+      "state": "Delaware",
+      "state_fips": "10",
+      "guidance_level": "Preemptive",
+      "when_to_offer_dose_zero": "Preemptive Guidance",
+      "when_to_offer_dose_zero_md": "Preemptive Guidance",
+      "guidance_url": "https://publichealthalerts.delaware.gov/2026/10/05/delaware-health-advisory-524-ensure-travelers-and-children-are-up-to-date-on-mmr-vaccinations/",
+      "guidance_link_text": "Advisory",
+      "supporting_url": null,
+      "supporting_link_text": null,
+      "guidance_links": [
+        {
+          "text": "Advisory",
+          "url": "https://publichealthalerts.delaware.gov/2026/10/05/delaware-health-advisory-524-ensure-travelers-and-children-are-up-to-date-on-mmr-vaccinations/"
+        }
+      ],
+      "supporting_links": [],
+      "counties": []
+    },
     {
       "state": "District of Columbia",
       "guidance_level": "Preemptive",
@@ -18,6 +99,25 @@
         }
       ],
       "supporting_links": []
+    },
+    {
+      "state": "Georgia",
+      "state_fips": "13",
+      "guidance_level": "Preemptive",
+      "when_to_offer_dose_zero": "Preemptive Guidance",
+      "when_to_offer_dose_zero_md": "Preemptive Guidance",
+      "guidance_url": "https://www.gritstest.state.ga.us/docs/MMR_Vaccination_of_Infants6-11_months-announcement.pdf",
+      "guidance_link_text": "Guidance",
+      "supporting_url": null,
+      "supporting_link_text": null,
+      "guidance_links": [
+        {
+          "text": "Guidance",
+          "url": "https://www.gritstest.state.ga.us/docs/MMR_Vaccination_of_Infants6-11_months-announcement.pdf"
+        }
+      ],
+      "supporting_links": [],
+      "counties": []
     },
     {
       "state": "Illinois",
@@ -52,6 +152,63 @@
         }
       ],
       "supporting_links": []
+    },
+    {
+      "state": "Kansas",
+      "state_fips": "20",
+      "guidance_level": "Targeted",
+      "when_to_offer_dose_zero": "Advisory",
+      "when_to_offer_dose_zero_md": "Advisory",
+      "guidance_url": "https://www.kdhe.ks.gov/m/newsflash/Home/Detail/2313",
+      "guidance_link_text": "Advisory",
+      "supporting_url": null,
+      "supporting_link_text": null,
+      "guidance_links": [
+        {
+          "text": "Advisory",
+          "url": "https://www.kdhe.ks.gov/m/newsflash/Home/Detail/2313"
+        }
+      ],
+      "supporting_links": [],
+      "counties": []
+    },
+    {
+      "state": "Louisiana",
+      "state_fips": "22",
+      "guidance_level": "Preemptive",
+      "when_to_offer_dose_zero": "Advisory",
+      "when_to_offer_dose_zero_md": "Advisory",
+      "guidance_url": "https://lsbme.la.gov/measles",
+      "guidance_link_text": "Advisory",
+      "supporting_url": null,
+      "supporting_link_text": null,
+      "guidance_links": [
+        {
+          "text": "Advisory",
+          "url": "https://lsbme.la.gov/measles"
+        }
+      ],
+      "supporting_links": [],
+      "counties": []
+    },
+    {
+      "state": "Maine",
+      "state_fips": "23",
+      "guidance_level": "Preemptive",
+      "when_to_offer_dose_zero": "Advisory",
+      "when_to_offer_dose_zero_md": "Advisory",
+      "guidance_url": "https://www3.maine.gov/dhhs/mecdc/sites/maine.gov.dhhs.mecdc/files/health-professionals/advisories/2026-12-Create%20Health%20Advisories/2026PHADV038MeaslesUpdate.pdf",
+      "guidance_link_text": "Advisory",
+      "supporting_url": null,
+      "supporting_link_text": null,
+      "guidance_links": [
+        {
+          "text": "Advisory",
+          "url": "https://www3.maine.gov/dhhs/mecdc/sites/maine.gov.dhhs.mecdc/files/health-professionals/advisories/2026-12-Create%20Health%20Advisories/2026PHADV038MeaslesUpdate.pdf"
+        }
+      ],
+      "supporting_links": [],
+      "counties": []
     },
     {
       "state": "Maryland",
@@ -98,6 +255,25 @@
           "url": "https://smchd.org/health-topics/infectious-disease/measles/"
         }
       ]
+    },
+    {
+      "state": "Massachusetts",
+      "state_fips": "25",
+      "guidance_level": "Preemptive",
+      "when_to_offer_dose_zero": "Preemptive Advisory",
+      "when_to_offer_dose_zero_md": "Preemptive Advisory",
+      "guidance_url": "https://www.mass.gov/doc/clinical-advisory-national-measles-trends-and-implications-for-massachusetts-december-2026/download",
+      "guidance_link_text": "Advisory",
+      "supporting_url": null,
+      "supporting_link_text": null,
+      "guidance_links": [
+        {
+          "text": "Advisory",
+          "url": "https://www.mass.gov/doc/clinical-advisory-national-measles-trends-and-implications-for-massachusetts-december-2026/download"
+        }
+      ],
+      "supporting_links": [],
+      "counties": []
     },
     {
       "state": "Michigan",
@@ -168,6 +344,82 @@
           "url": "https://content.govdelivery.com/accounts/MNMDH/bulletins/436aa19"
         }
       ]
+    },
+    {
+      "state": "Montana",
+      "state_fips": "30",
+      "guidance_level": "Preemptive",
+      "when_to_offer_dose_zero": "Preemptive Advisory",
+      "when_to_offer_dose_zero_md": "Preemptive Advisory",
+      "guidance_url": "https://dphhs.mt.gov/assets/publichealth/HAN/HAN2026/DPHHSHANADVISORY2026-15_OngoingMeaslesTransmissionintheUS.pdf",
+      "guidance_link_text": "Advisory",
+      "supporting_url": null,
+      "supporting_link_text": null,
+      "guidance_links": [
+        {
+          "text": "Advisory",
+          "url": "https://dphhs.mt.gov/assets/publichealth/HAN/HAN2026/DPHHSHANADVISORY2026-15_OngoingMeaslesTransmissionintheUS.pdf"
+        }
+      ],
+      "supporting_links": [],
+      "counties": []
+    },
+    {
+      "state": "Nebraska",
+      "state_fips": "31",
+      "guidance_level": "Targeted",
+      "when_to_offer_dose_zero": "Preemptive Advisory",
+      "when_to_offer_dose_zero_md": "Preemptive Advisory",
+      "guidance_url": "https://dhhs.ne.gov/han%20Documents/UPDATE12182026.pdf",
+      "guidance_link_text": "Advisory",
+      "supporting_url": null,
+      "supporting_link_text": null,
+      "guidance_links": [
+        {
+          "text": "Advisory",
+          "url": "https://dhhs.ne.gov/han%20Documents/UPDATE12182026.pdf"
+        }
+      ],
+      "supporting_links": [],
+      "counties": []
+    },
+    {
+      "state": "New Hampshire",
+      "state_fips": "33",
+      "guidance_level": "Preemptive",
+      "when_to_offer_dose_zero": "Preemptive Advisory",
+      "when_to_offer_dose_zero_md": "Preemptive Advisory",
+      "guidance_url": "https://www.dhhs.nh.gov/sites/g/files/ehbemt476/files/media/media_document/han-measles-recommendations.pdf",
+      "guidance_link_text": "Advisory",
+      "supporting_url": null,
+      "supporting_link_text": null,
+      "guidance_links": [
+        {
+          "text": "Advisory",
+          "url": "https://www.dhhs.nh.gov/sites/g/files/ehbemt476/files/media/media_document/han-measles-recommendations.pdf"
+        }
+      ],
+      "supporting_links": [],
+      "counties": []
+    },
+    {
+      "state": "New Jersey",
+      "state_fips": "34",
+      "guidance_level": "Preemptive",
+      "when_to_offer_dose_zero": "Preemptive Guidance",
+      "when_to_offer_dose_zero_md": "Preemptive Guidance",
+      "guidance_url": "https://www.nj.gov/health/vaccines/mmr/",
+      "guidance_link_text": "Guidance",
+      "supporting_url": null,
+      "supporting_link_text": null,
+      "guidance_links": [
+        {
+          "text": "Guidance",
+          "url": "https://www.nj.gov/health/vaccines/mmr/"
+        }
+      ],
+      "supporting_links": [],
+      "counties": []
     },
     {
       "state": "New Mexico",
