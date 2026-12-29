@@ -1,6 +1,6 @@
 {
   "source_file": "dose0_guidance_google_doc.docx",
-  "n_states": 15,
+  "n_states": 16,
   "states": [
     {
       "state": "District of Columbia",
@@ -52,6 +52,25 @@
         }
       ],
       "supporting_links": []
+    },
+    {
+      "state": "Maine",
+      "state_fips": "23",
+      "guidance_level": "Preemptive",
+      "when_to_offer_dose_zero": "Advisory",
+      "when_to_offer_dose_zero_md": "Advisory",
+      "guidance_url": "https://www3.maine.gov/dhhs/mecdc/sites/maine.gov.dhhs.mecdc/files/health-professionals/advisories/2026-12-Create%20Health%20Advisories/2026PHADV038MeaslesUpdate.pdf",
+      "guidance_link_text": "Advisory",
+      "supporting_url": null,
+      "supporting_link_text": null,
+      "guidance_links": [
+        {
+          "text": "Advisory",
+          "url": "https://www3.maine.gov/dhhs/mecdc/sites/maine.gov.dhhs.mecdc/files/health-professionals/advisories/2026-12-Create%20Health%20Advisories/2026PHADV038MeaslesUpdate.pdf"
+        }
+      ],
+      "supporting_links": [],
+      "counties": []
     },
     {
       "state": "Maryland",
