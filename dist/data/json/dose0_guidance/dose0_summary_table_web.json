@@ -1,6 +1,6 @@
 {
   "source_file": "dose0_guidance_google_doc.docx",
-  "n_states": 15,
+  "n_states": 16,
   "states": [
     {
       "state": "District of Columbia",
@@ -52,6 +52,25 @@
         }
       ],
       "supporting_links": []
+    },
+    {
+      "state": "Kansas",
+      "state_fips": "20",
+      "guidance_level": "Targeted",
+      "when_to_offer_dose_zero": "Advisory",
+      "when_to_offer_dose_zero_md": "Advisory",
+      "guidance_url": "https://www.kdhe.ks.gov/m/newsflash/Home/Detail/2313",
+      "guidance_link_text": "Advisory",
+      "supporting_url": null,
+      "supporting_link_text": null,
+      "guidance_links": [
+        {
+          "text": "Advisory",
+          "url": "https://www.kdhe.ks.gov/m/newsflash/Home/Detail/2313"
+        }
+      ],
+      "supporting_links": [],
+      "counties": []
     },
     {
       "state": "Maryland",
