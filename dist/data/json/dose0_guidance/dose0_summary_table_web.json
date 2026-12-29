@@ -1,7 +1,32 @@
 {
   "source_file": "dose0_guidance_google_doc.docx",
-  "n_states": 15,
+  "n_states": 16,
   "states": [
+    {
+      "state": "California",
+      "state_fips": "06",
+      "guidance_level": "Preemptive",
+      "when_to_offer_dose_zero": "https://www.slocounty.ca.gov/departments/slo-health/public-health/forms-documents/for-healthcare-providers/provider-notices/12-14-2026-aap-expands-recommendation-for-early-mmr-vaccination",
+      "when_to_offer_dose_zero_md": "https://www.slocounty.ca.gov/departments/slo-health/public-health/forms-documents/for-healthcare-providers/provider-notices/12-14-2026-aap-expands-recommendation-for-early-mmr-vaccination",
+      "guidance_url": "https://www.slocounty.ca.gov/departments/slo-health/public-health/forms-documents/for-healthcare-providers/provider-notices/12-14-2026-aap-expands-recommendation-for-early-mmr-vaccination",
+      "guidance_link_text": "Advisory",
+      "supporting_url": null,
+      "supporting_link_text": null,
+      "guidance_links": [
+        {
+          "text": "Advisory",
+          "url": "https://www.slocounty.ca.gov/departments/slo-health/public-health/forms-documents/for-healthcare-providers/provider-notices/12-14-2026-aap-expands-recommendation-for-early-mmr-vaccination"
+        }
+      ],
+      "supporting_links": [],
+      "counties": [
+        {
+          "fips": "06079",
+          "name": "San Luis Obispo",
+          "url": "https://www.slocounty.ca.gov/departments/slo-health/public-health/forms-documents/for-healthcare-providers/provider-notices/12-14-2026-aap-expands-recommendation-for-early-mmr-vaccination"
+        }
+      ]
+    },
     {
       "state": "District of Columbia",
       "guidance_level": "Preemptive",
