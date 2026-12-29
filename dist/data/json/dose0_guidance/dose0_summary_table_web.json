@@ -205,6 +205,25 @@
       ]
     },
     {
+      "state": "North Carolina",
+      "state_fips": "37",
+      "guidance_level": "Preemptive",
+      "when_to_offer_dose_zero": "Preemptive Guidance",
+      "when_to_offer_dose_zero_md": "Preemptive Guidance",
+      "guidance_url": "https://www.dph.ncdhhs.gov/programs/epidemiology/communicable-disease/measles/providers",
+      "guidance_link_text": "Guidance",
+      "supporting_url": null,
+      "supporting_link_text": null,
+      "guidance_links": [
+        {
+          "text": "Guidance",
+          "url": "https://www.dph.ncdhhs.gov/programs/epidemiology/communicable-disease/measles/providers"
+        }
+      ],
+      "supporting_links": [],
+      "counties": []
+    },
+    {
       "state": "Ohio",
       "state_fips": "39",
       "guidance_level": "Targeted",
