@@ -1,7 +1,26 @@
 {
   "source_file": "dose0_guidance_google_doc.docx",
-  "n_states": 15,
+  "n_states": 16,
   "states": [
+    {
+      "state": "Colorado",
+      "state_fips": "08",
+      "guidance_level": "Preemptive",
+      "when_to_offer_dose_zero": "Preemptive guidance",
+      "when_to_offer_dose_zero_md": "Preemptive guidance",
+      "guidance_url": "https://cdphe.colorado.gov/diseases-a-to-z/measles-information",
+      "guidance_link_text": "Guidance",
+      "supporting_url": null,
+      "supporting_link_text": null,
+      "guidance_links": [
+        {
+          "text": "Guidance",
+          "url": "https://cdphe.colorado.gov/diseases-a-to-z/measles-information"
+        }
+      ],
+      "supporting_links": [],
+      "counties": []
+    },
     {
       "state": "District of Columbia",
       "guidance_level": "Preemptive",
