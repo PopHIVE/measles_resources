@@ -1,7 +1,26 @@
 {
   "source_file": "dose0_guidance_google_doc.docx",
-  "n_states": 15,
+  "n_states": 16,
   "states": [
+    {
+      "state": "Delaware",
+      "state_fips": "10",
+      "guidance_level": "Preemptive",
+      "when_to_offer_dose_zero": "Preemptive Guidance",
+      "when_to_offer_dose_zero_md": "Preemptive Guidance",
+      "guidance_url": "https://publichealthalerts.delaware.gov/2026/10/05/delaware-health-advisory-524-ensure-travelers-and-children-are-up-to-date-on-mmr-vaccinations/",
+      "guidance_link_text": "Advisory",
+      "supporting_url": null,
+      "supporting_link_text": null,
+      "guidance_links": [
+        {
+          "text": "Advisory",
+          "url": "https://publichealthalerts.delaware.gov/2026/10/05/delaware-health-advisory-524-ensure-travelers-and-children-are-up-to-date-on-mmr-vaccinations/"
+        }
+      ],
+      "supporting_links": [],
+      "counties": []
+    },
     {
       "state": "District of Columbia",
       "guidance_level": "Preemptive",
