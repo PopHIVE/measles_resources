@@ -2,6 +2,7 @@
   "name": "measles-resources",
   "compatibility_date": "2026-12-14",
   "assets": { "directory": "./dist" },
+  "preview_urls": true,
   "previews": {},
   "routes": [
     { "pattern": "measlesinfo.org", "custom_domain": true },

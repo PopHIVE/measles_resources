@@ -16,7 +16,7 @@
   --navy:#00356b;--sky:#bedeff;--lime:#d6ef4a;--gold:#ffc232;--pink:#fecdd0;--lilac:#eadafa;
   --ink:#1c2330;--muted:#4d4d4d;--faint:#666;--line:#d7dce3;--bg2:#f4f7fb;
   --red:#d73027;--yel:#ffc232;--blu:#74add1;--nodata:#e2e2e2;
-  --state-neutral:#e6e9ef;--state-flagged:#dfe4ec;--state-selected:#cfe4ff;
+  --state-neutral:#e6e9ef;--state-flagged:#dfe4ec;--state-selected:#cfe4ff;--county-case:#4a90d9;
 }
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:16px}
@@ -158,12 +158,18 @@ path.hover{fill:none;stroke:#111;stroke-width:2px;vector-effect:non-scaling-stro
 .state-polys path.flagged{fill:var(--state-flagged);cursor:pointer}
 .state-polys path.flagged:hover{fill:#d3dce8}
 .state-polys path.selected{fill:var(--state-selected)}
+.case-counties path{fill:var(--county-case);stroke:#fff;stroke-width:.5px;vector-effect:non-scaling-stroke}
+.case-states{fill:none;stroke:#7d8797;stroke-width:.8px;vector-effect:non-scaling-stroke}
+.case-counties,.case-states{pointer-events:none}
+.county-key{display:inline-block;width:14px;height:12px;border-radius:2px;background:var(--county-case);vertical-align:-1px}
 .lvl-key{display:inline-flex;align-items:center;gap:5px;margin-right:10px;white-space:nowrap}
 .lvl-key i{display:inline-block;width:14px;height:12px;border-radius:2px;border:1px solid rgba(0,0,0,.25)}
 path.selected-outline{fill:none;stroke:var(--navy);stroke-width:2.3px;vector-effect:non-scaling-stroke;pointer-events:none}
 .leaders line{stroke:var(--navy);stroke-width:1.1px;stroke-dasharray:2 2;opacity:.7;pointer-events:none;vector-effect:non-scaling-stroke}
 
 .caution-marker{cursor:pointer}
+.caution-marker .tri{opacity:.75}
+.caution-marker:hover .tri,.caution-marker:focus-visible .tri,.caution-marker.selected .tri{opacity:1}
 .caution-marker .hit{fill:transparent}
 .caution-marker .ring{fill:none;stroke:var(--navy);stroke-width:2.2px;opacity:0;transition:opacity .12s ease}
 .caution-marker:hover .tri,.caution-marker:focus-visible .tri{transform:scale(1.13)}
@@ -397,12 +403,13 @@ footer a{color:#fff}
       <h3 class="map-title">States to Watch: Infant Early Dose MMR Guidance</h3>
       <div class="stats" id="cases-stats" aria-live="polite"></div>
         <div class="mapbox">
-        <svg class="map" id="map-cases" viewBox="0 0 975 610" role="group" aria-label="State-level US map with clickable info icons on states with 50 or more measles cases in the past 4 weeks or a cited public health alert"></svg>
+        <svg class="map" id="map-cases" viewBox="0 0 975 610" role="group" aria-label="State-level US map with clickable info icons on states with 50 or more measles cases in the past 4 weeks or a cited public health alert. Counties with measles cases in the past 4 weeks are shaded."></svg>
         <p class="status" id="cases-status">Loading state boundaries and Yale Measles Report case data…</p>
       </div>
       <div class="controls map-legend">
         <div class="rule-key" aria-label="Info icon rule">
           <span><strong>Map icons:</strong> <svg width="14" height="13" viewBox="-12 -12 24 24" aria-hidden="true" style="vertical-align:-1px"><circle r="10.5" fill="#ffc232" stroke="#00356b" stroke-width="1.8"/><circle cx="0" cy="-4.6" r="1.4" fill="#00356b"/><rect x="-1.15" y="-1.6" width="2.3" height="7.6" rx="1.1" fill="#00356b"/></svg> state flagged for a cited <a href="https://github.com/PopHIVE/measles_resources/blob/main/dist/data/json/dose0_guidance/dose0_summary_table_web.json" target="_blank" rel="noopener">state or county advisory</a> on early MMR (dose 0)</span>
+          <span style="display:block;margin-top:4px"><i class="county-key" aria-hidden="true"></i> county with 1 or more measles cases reported in the past 4 weeks<span id="county-key-date"></span>, from the <a href="https://publichealth.jhu.edu/ivac/measles-tracker" target="_blank" rel="noopener">Johns Hopkins U.S. Measles Tracker</a></span>
         </div>
         <div class="rule-key" aria-label="Icon definitions" style="display:block;flex-basis:100%">
           <p style="margin:0 0 6px">A state receives an icon when a state or local public health agency issues communication recommending or advising an early MMR dose (&ldquo;dose zero&rdquo;) for infants 6&ndash;11 months due to a measles outbreak. The recommendation must cover one of the following:</p>
@@ -1046,10 +1053,22 @@ function recentCounties(st) {
   for (const [g, m] of CM.byCounty) {
     if (g.slice(0, 2) !== st) continue;
     const n = d3.sum([...m].filter(([t]) => t > cutoff && t <= latest), e => e[1]);
-    if (n > 0) list.push({name: CT_PLANNING_REGIONS[g] || GEO.countyName.get(g) || g, n});
+    if (n > 0) list.push({g, name: CT_PLANNING_REGIONS[g] || GEO.countyName.get(g) || g, n});
   }
   list.sort((a, b) => d3.descending(a.n, b.n) || d3.ascending(a.name, b.name));
   return {latest, list};
+}
+
+// Shades every county with 1+ case in the past 4 weeks (county series), in flagged and unflagged states alike.
+function shadeCaseCounties() {
+  const rows = GEO.states.map(f => recentCounties(f.id));
+  const withCases = new Set(rows.flatMap(r => r.list.map(c => c.g)));
+  stateMapParts.caseCounties.selectAll('path')
+    .data(GEO.counties.filter(f => withCases.has(f.id)), d => d.id)
+    .join('path')
+    .attr('d', d => GEO.D.get(d.id));
+  const latest = rows[0] && rows[0].latest;
+  $('county-key-date').textContent = latest ? ` (4 weeks ending ${fmtDate(latest)})` : '';
 }
 
 // Widens the tooltip into columns when a state has many counties, so the list stays on screen.
@@ -1101,12 +1120,14 @@ function makeStateMap(svgId) {
       const s = caseUI.snapshot && caseUI.snapshot.states.get(d.id);
       if (s && s.flagged) toggleStateFilter(d.id, true);
     });
+  const caseCounties = svg.append('g').attr('class', 'case-counties');
+  svg.append('path').attr('class', 'case-states').attr('d', GEO.stateMeshD);
   svg.append('path').attr('class', 'nation').attr('d', GEO.nationD);
   const hoverPath = svg.append('path').attr('class', 'hover');
   const selectedOutline = svg.append('path').attr('class', 'selected-outline');
   const leaders = svg.append('g').attr('class', 'leaders');
   const markers = svg.append('g').attr('class', 'markers');
-  return {svg, statePolys, hoverPath, selectedOutline, leaders, markers};
+  return {svg, statePolys, caseCounties, hoverPath, selectedOutline, leaders, markers};
 }
 
 function toggleStateFilter(st, scrollIntoView = false) {
@@ -1473,6 +1494,7 @@ function renderCasesView() {
   stateMapParts.statePolys
     .classed('flagged', d => snap.states.get(d.id)?.flagged)
     .classed('selected', d => d.id === caseUI.selectedState);
+  shadeCaseCounties();
   stateMapParts.selectedOutline.attr('d', caseUI.selectedState ? GEO.stateD.get(caseUI.selectedState) : null);
 
   const calloutFlagged = flagged.filter(s => s.level !== 'none' && s.level !== 'preemptive' && GEO.anchors.get(s.st)?.callout);
@@ -1552,7 +1574,7 @@ const ICON_FILL = {statewide:'#f5a02b', limited:'#ffe27a', none:'#b7dfb0'};
       }
     });
 
-  stateMapParts.svg.attr('aria-label', `State-level US map for week ending ${fmtDate(caseUI.T)}. ${flagged.length} states flagged with a info icon.`);
+  stateMapParts.svg.attr('aria-label', `State-level US map for week ending ${fmtDate(caseUI.T)}. ${flagged.length} states flagged with a info icon. Counties with measles cases in the past 4 weeks are shaded.`);
 
   const allStates = [...snap.states.values()].sort((a, b) => d3.ascending(a.name, b.name));
   const select = $('state-select');
