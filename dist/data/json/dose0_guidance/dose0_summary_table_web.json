@@ -1,6 +1,6 @@
 {
   "source_file": "dose0_guidance_google_doc.docx",
-  "n_states": 15,
+  "n_states": 16,
   "states": [
     {
       "state": "District of Columbia",
@@ -203,6 +203,25 @@
           "url": "https://www.jeffersoncountyny.gov/media/Public%20Health/Press%20Releases/2026/111026%20Early%20Dose%20of%20MMR%20Vaccine.pdf#page=1"
         }
       ]
+    },
+    {
+      "state": "North Carolina",
+      "state_fips": "37",
+      "guidance_level": "Preemptive",
+      "when_to_offer_dose_zero": "Preemptive Guidance",
+      "when_to_offer_dose_zero_md": "Preemptive Guidance",
+      "guidance_url": "https://www.dph.ncdhhs.gov/programs/epidemiology/communicable-disease/measles/providers",
+      "guidance_link_text": "Guidance",
+      "supporting_url": null,
+      "supporting_link_text": null,
+      "guidance_links": [
+        {
+          "text": "Guidance",
+          "url": "https://www.dph.ncdhhs.gov/programs/epidemiology/communicable-disease/measles/providers"
+        }
+      ],
+      "supporting_links": [],
+      "counties": []
     },
     {
       "state": "Ohio",
