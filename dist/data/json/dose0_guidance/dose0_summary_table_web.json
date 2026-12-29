@@ -170,6 +170,25 @@
       ]
     },
     {
+      "state": "New Mexico",
+      "state_fips": "35",
+      "guidance_level": "Preemptive",
+      "when_to_offer_dose_zero": "Preemptive Advisory",
+      "when_to_offer_dose_zero_md": "Preemptive Advisory",
+      "guidance_url": "https://www.nmhealth.org/publication/view/general/9965/",
+      "guidance_link_text": "Advisory",
+      "supporting_url": null,
+      "supporting_link_text": null,
+      "guidance_links": [
+        {
+          "text": "Advisory",
+          "url": "https://www.nmhealth.org/publication/view/general/9965/"
+        }
+      ],
+      "supporting_links": [],
+      "counties": []
+    },
+    {
       "state": "New York",
       "state_fips": "36",
       "guidance_level": "Targeted",
