@@ -2,7 +2,7 @@
 
 **Live page: https://measlesinfo.org/** (also served at www.measlesinfo.org and measlesinfo.pophive.org)
 
-Hosted on Cloudflare (Workers static assets, project `measlesinfo`, see `wrangler.jsonc`). Every push to `main` runs `.github/workflows/cloudflare.yml`, which deploys the `dist/` folder (data files live in `dist/data/`, so they are served at `/data/` and work the same when testing locally). The site is no longer served by GitHub Pages.
+Hosted on Cloudflare (Workers static assets, project `measlesinfo`, see `wrangler.jsonc`). Every push to `main` runs `.github/workflows/cloudflare.yml`, which deploys the `dist/` folder (data files live in `dist/data/`, so they are served at `/data/` and work the same when testing locally). The site is no longer served by GitHub Pages
 
 A single static page, `dist/index.html` (logos in `dist/logos/`), with:
 
