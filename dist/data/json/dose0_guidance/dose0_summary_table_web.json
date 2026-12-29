@@ -1,6 +1,6 @@
 {
   "source_file": "dose0_guidance_google_doc.docx",
-  "n_states": 15,
+  "n_states": 16,
   "states": [
     {
       "state": "District of Columbia",
@@ -168,6 +168,25 @@
           "url": "https://content.govdelivery.com/accounts/MNMDH/bulletins/436aa19"
         }
       ]
+    },
+    {
+      "state": "New Jersey",
+      "state_fips": "34",
+      "guidance_level": "Preemptive",
+      "when_to_offer_dose_zero": "Preemptive Guidance",
+      "when_to_offer_dose_zero_md": "Preemptive Guidance",
+      "guidance_url": "https://www.nj.gov/health/vaccines/mmr/",
+      "guidance_link_text": "Guidance",
+      "supporting_url": null,
+      "supporting_link_text": null,
+      "guidance_links": [
+        {
+          "text": "Guidance",
+          "url": "https://www.nj.gov/health/vaccines/mmr/"
+        }
+      ],
+      "supporting_links": [],
+      "counties": []
     },
     {
       "state": "New York",
