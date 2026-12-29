@@ -204,13 +204,9 @@ th{font-weight:500;color:var(--muted);font-size:14px;border-bottom:1px solid #b9
 td.r,th.r{text-align:right;white-space:nowrap}
 .tblwrap{margin-top:24px}
 .filterbar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:space-between;margin-bottom:14px;padding:12px 14px;background:var(--bg2);border:1px solid var(--line);border-radius:10px}
-.filterbar .pills{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.filterbar .pills-label{font-size:14px;font-weight:500;color:var(--muted);margin-right:4px}
-.pill{font:inherit;font-size:14px;font-weight:500;min-height:32px;padding:4px 11px;border-radius:999px;border:1px solid #b9c2cf;background:#fff;color:var(--navy);cursor:pointer;display:inline-flex;align-items:center;gap:5px}
-.pill:hover{background:#eef4fc;border-color:var(--navy)}
-.pill[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
-.pill .mini-tri{display:inline-block;width:9px;height:9px;border-radius:2px;background:var(--gold);border:1px solid rgba(0,30,70,.45)}
-.pill[aria-pressed="true"] .mini-tri{border-color:#fff}
+.state-filter{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.state-filter label{font-size:14px;font-weight:500;color:var(--muted)}
+.state-filter select{font:inherit;font-size:14px;min-height:34px;max-width:100%;padding:4px 8px;border:1px solid #b9c2cf;border-radius:6px;background:#fff;color:var(--navy);cursor:pointer}
 .tblhead{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;align-items:baseline;margin-bottom:10px}
 
 #alerts-table th,#alerts-table td{padding:10px 10px}
@@ -302,6 +298,18 @@ footer a{color:#fff}
 #tip .row span:last-child{font-weight:600;font-variant-numeric:tabular-nums}
 #tip .meta{color:var(--faint);font-size:14px;margin-top:5px}
 #tip .cta{color:var(--navy);font-weight:500;font-size:14px;margin-top:4px}
+#tip .counties{border-top:1px solid var(--line);margin-top:6px;padding-top:6px;column-gap:20px}
+#tip .counties .row{break-inside:avoid}
+#tip.cols2{max-width:460px}
+#tip.cols2 .counties{columns:2}
+#tip.cols3{max-width:660px}
+#tip.cols3 .counties{columns:3}
+/* Touch screens: the state tooltip becomes a scrollable panel along the bottom. */
+#tip.sheet{left:8px!important;right:8px;top:auto!important;bottom:8px;max-width:560px;margin:0 auto;max-height:70vh;overflow-y:auto;overscroll-behavior:contain;pointer-events:auto}
+#tip.sheet .counties{columns:auto}
+#tip .head{position:sticky;top:-10px;display:flex;justify-content:space-between;align-items:center;margin:-10px -12px 4px;padding:0 0 0 12px;background:#fff;border-bottom:1px solid var(--line)}
+#tip .close{flex:none;width:44px;height:44px;border:0;background:none;color:var(--navy);font:inherit;font-size:24px;line-height:1;cursor:pointer}
+#tip .go{display:block;width:100%;min-height:44px;margin-top:10px;border:0;border-radius:6px;background:var(--navy);color:#fff;font:inherit;font-weight:500;cursor:pointer}
 
 @media (max-width:860px){
   .links,.grid2{grid-template-columns:minmax(0,1fr)}
@@ -409,7 +417,10 @@ footer a{color:#fff}
 
       <div class="tblwrap" id="details-panel">
         <div class="filterbar">
-          <div class="pills" id="state-pills" role="group" aria-label="Filter table by flagged state"></div>
+          <div class="state-filter">
+            <label for="state-select">Filter by state:</label>
+            <select id="state-select"></select>
+          </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap">
             <button type="button" class="linkbtn" id="clear-filter-btn" hidden>Show all flagged states</button>
           </div>
@@ -850,6 +861,7 @@ function bindTip(m, html) {
     if (!d || !d.id || !el.parentNode.classList || !el.parentNode.classList.contains('counties')) return hide();
     const h = html(d.id);
     if (!h) return hide();
+    tip.className = '';
     tip.innerHTML = h;
     tip.hidden = false;
     m.hi.attr('d', GEO.D.get(d.id));
@@ -978,10 +990,43 @@ function computeSnapshot(T) {
   return {T, states, flaggedList};
 }
 
-document.addEventListener("keydown", e => { if (e.key === "Escape") hideStateTip(); });
-function hideStateTip() {
+// Last pointer used, so that a tap opens a panel and a mouse click filters directly.
+let lastPointer = 'mouse', downAt = null;
+const isTouch = () => lastPointer !== 'mouse';
+document.addEventListener('pointerdown', e => { lastPointer = e.pointerType || 'mouse'; downAt = [e.clientX, e.clientY]; }, true);
+// A tap outside the panel closes it; a scroll or drag does not.
+document.addEventListener('pointerup', e => {
+  if (!tip.classList.contains('sheet') || tip.contains(e.target)) return;
+  if (downAt && Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) < 10) closeStateTip();
+}, true);
+document.addEventListener("keydown", e => { lastPointer = 'mouse'; if (e.key === "Escape") closeStateTip(); }, true);
+function closeStateTip() {
   tip.hidden = true;
+  tip.className = '';
   if (stateMapParts) stateMapParts.hoverPath.attr('d', null);
+}
+// Hover and focus loss leave the touch panel open.
+function hideStateTip() {
+  if (!tip.classList.contains('sheet')) closeStateTip();
+}
+function openStateSheet(st) {
+  const s = caseUI.snapshot && caseUI.snapshot.states.get(st);
+  if (!s) return;
+  showStateTip(st);
+  tip.className = 'sheet';
+  tip.scrollTop = 0;
+  tip.querySelector('.cta')?.remove();
+  const head = document.createElement('div');
+  head.className = 'head';
+  head.append(tip.querySelector(':scope > b'));
+  head.insertAdjacentHTML('beforeend', '<button type="button" class="close" aria-label="Close">&times;</button>');
+  tip.prepend(head);
+  tip.querySelector('.close').onclick = closeStateTip;
+  if (s.flagged) {
+    tip.insertAdjacentHTML('beforeend', `<button type="button" class="go">${caseUI.selectedState === st ? 'Clear state filter' : 'Show guidance in table below'}</button>`);
+    tip.querySelector('.go').onclick = () => { closeStateTip(); toggleStateFilter(st, true); };
+  }
+  stateMapParts.hoverPath.attr('d', GEO.stateD.get(st));
 }
 function positionStateTip(ev) {
   const pad = 14, w = tip.offsetWidth, ht = tip.offsetHeight;
@@ -990,6 +1035,29 @@ function positionStateTip(ev) {
   if (y + ht > innerHeight - 8) y = ev.clientY - ht - pad;
   tip.style.left = Math.max(8, x) + 'px';
   tip.style.top = Math.max(8, y) + 'px';
+}
+
+// Counties in a state with cases in the 4 weeks ending at the newest county week, most cases first.
+function recentCounties(st) {
+  const latest = d3.max([...CM.byCounty.values()].flatMap(m => [...m.keys()]));
+  if (!latest) return {latest: '', list: []};
+  const cutoff = shift(latest, -7 * LOOKBACK_WEEKS);
+  const list = [];
+  for (const [g, m] of CM.byCounty) {
+    if (g.slice(0, 2) !== st) continue;
+    const n = d3.sum([...m].filter(([t]) => t > cutoff && t <= latest), e => e[1]);
+    if (n > 0) list.push({name: CT_PLANNING_REGIONS[g] || GEO.countyName.get(g) || g, n});
+  }
+  list.sort((a, b) => d3.descending(a.n, b.n) || d3.ascending(a.name, b.name));
+  return {latest, list};
+}
+
+// Widens the tooltip into columns when a state has many counties, so the list stays on screen.
+function showStateTip(st) {
+  const n = CM ? recentCounties(st).list.length : 0;
+  tip.className = n > 24 ? 'cols3' : n > 10 ? 'cols2' : '';
+  tip.innerHTML = stateTipHtml(st);
+  tip.hidden = false;
 }
 
 function stateTipHtml(st) {
@@ -1001,10 +1069,17 @@ function stateTipHtml(st) {
   if (s.countyAlerts.length) reasons.push(`${plural(s.countyAlerts.length, 'county advisory', 'county advisories')}`);
   const meta = s.flagged
     ? (s.topline ? `<div class="meta"><strong>${esc(s.level === 'none' ? 'No early-dose recommendation' : (s.gLevel || 'Guidance') + (s.level === 'preemptive' ? ' guidance' : ' guidance for an early MMR dose'))}:</strong> ${esc(s.topline)}</div>` : '') +
-      `<div class="cta">${caseUI.selectedState === st ? 'Click to clear state filter' : 'Click info icon to filter table below'}</div>`
+      (caseUI.selectedState === st ? '<div class="cta">Click to clear state filter</div>' : '')
     : `<div class="meta">No early-MMR guidance in table.</div>`;
+  const {latest, list} = recentCounties(st);
+  const casesHtml = tipRow('Cases, past 4 weeks', fmtN(s.n4)) +
+    `<div class="meta">State total, Yale Measles Report dated ${esc(fmtDate(caseUI.T))}</div>` +
+    (list.length
+      ? `<div class="meta">Counties, 4 weeks ending ${esc(fmtDate(latest))} (Johns Hopkins)</div>` +
+        `<div class="counties">${list.map(c => tipRow(c.name, fmtN(c.n))).join('')}</div>`
+      : latest ? `<div class="meta">No county cases reported in the 4 weeks ending ${esc(fmtDate(latest))} (Johns Hopkins).</div>` : '');
   return `<b>${esc(s.name)}</b>` +
-    meta;
+    casesHtml + meta;
 }
 
 function makeStateMap(svgId) {
@@ -1015,14 +1090,14 @@ function makeStateMap(svgId) {
     .attr('d', d => GEO.stateD.get(d.id))
     .on('pointermove', (ev, d) => {
       if (ev.pointerType && ev.pointerType !== 'mouse') return;
-      tip.innerHTML = stateTipHtml(d.id);
-      tip.hidden = false;
+      showStateTip(d.id);
       stateMapParts.hoverPath.attr('d', GEO.stateD.get(d.id));
       positionStateTip(ev);
     })
     .on('pointerleave', hideStateTip)
     .on('click', (ev, d) => {
-      hideStateTip();
+      if (isTouch()) return openStateSheet(d.id);
+      closeStateTip();
       const s = caseUI.snapshot && caseUI.snapshot.states.get(d.id);
       if (s && s.flagged) toggleStateFilter(d.id, true);
     });
@@ -1343,7 +1418,7 @@ const inlineCautionSvg = `<svg width="16" height="15" viewBox="-12 -12 24 24" ar
 function renderStateRow(s, isOverviewMode) {
   const stateGuidanceHtml = s.stateAlerts.length
     ? `<div class="guidance-block">${s.stateAlerts.map(renderAlertBlock).join('')}</div>`
-    : `<div class="guidance-block"><span class="no-guidance">Flagged for ${fmtN(STATE_THR)}+ cases in the past 4 weeks (<a href="${CITE.vmocDeck}" target="_blank" rel="noopener">Yale Measles Reports</a>)${s.countyAlerts.length ? ' and county guidance cited below' : ''}.</span></div>`;
+    : `<div class="guidance-block"><span class="no-guidance">No state-level early-MMR (dose 0) guidance listed${s.countyAlerts.length ? '; see county guidance below' : ''}.</span></div>`;
 
   const vmocInfo = caseUI.vmocByState && caseUI.vmocByState.get(s.st);
   const vmocHtml = renderVmocBlock(vmocInfo, false);
@@ -1359,7 +1434,7 @@ function renderStateRow(s, isOverviewMode) {
 
   return `<tr class="state-row${isOverviewMode ? ' clickable' : ''}" data-st="${esc(s.st)}">` +
       `<td class="jcol">` +
-        `<div class="jname">${inlineCautionSvg}<span>${esc(s.name)}</span><span class="tag lvl">State total</span></div>` +
+        `<div class="jname">${s.flagged ? inlineCautionSvg : ''}<span>${esc(s.name)}</span><span class="tag lvl">State total</span></div>` +
         `<div style="margin-top:4px;display:flex;flex-wrap:wrap;gap:4px">${renderFlagBadges(s)}</div>` +
       `</td>` +
       `<td class="r"><strong>${fmtN(s.n1)}</strong></td>` +
@@ -1451,15 +1526,14 @@ const ICON_FILL = {statewide:'#f5a02b', limited:'#ffe27a', none:'#b7dfb0'};
     .on('pointermove', (ev, d) => {
       ev.stopPropagation();
       if (ev.pointerType && ev.pointerType !== 'mouse') return;
-      tip.innerHTML = stateTipHtml(d.st);
-      tip.hidden = false;
+      showStateTip(d.st);
       stateMapParts.hoverPath.attr('d', GEO.stateD.get(d.st));
       positionStateTip(ev);
     })
     .on('pointerleave', hideStateTip)
     .on('focus', function (ev, d) {
-      tip.innerHTML = stateTipHtml(d.st);
-      tip.hidden = false;
+      if (isTouch()) return;
+      showStateTip(d.st);
       const b = this.getBoundingClientRect();
       positionStateTip({clientX: b.right, clientY: b.bottom});
       this.setAttribute('aria-describedby', 'tip');
@@ -1467,7 +1541,8 @@ const ICON_FILL = {statewide:'#f5a02b', limited:'#ffe27a', none:'#b7dfb0'};
     .on('blur', hideStateTip)
     .on('click', (ev, d) => {
       ev.stopPropagation();
-      hideStateTip();
+      if (isTouch()) return openStateSheet(d.st);
+      closeStateTip();
       toggleStateFilter(d.st, true);
     })
     .on('keydown', (ev, d) => {
@@ -1479,21 +1554,11 @@ const ICON_FILL = {statewide:'#f5a02b', limited:'#ffe27a', none:'#b7dfb0'};
 
   stateMapParts.svg.attr('aria-label', `State-level US map for week ending ${fmtDate(caseUI.T)}. ${flagged.length} states flagged with a info icon.`);
 
-  const pillsHtml = `<span class="pills-label">Filter by flagged state:</span>` +
-    `<button type="button" class="pill" data-st="" aria-pressed="${caseUI.selectedState === null ? 'true' : 'false'}">All flagged (${fmtN(flagged.length)})</button>` +
-    flagged.map(s =>
-      `<button type="button" class="pill" data-st="${esc(s.st)}" aria-pressed="${caseUI.selectedState === s.st ? 'true' : 'false'}">` +
-      `<i class="mini-tri" aria-hidden="true"></i>${esc(s.name)}</button>`
-    ).join('');
-  $('state-pills').innerHTML = pillsHtml;
-  $('state-pills').querySelectorAll('button.pill').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const st = btn.getAttribute('data-st');
-      caseUI.selectedState = st || null;
-      renderCasesView();
-      if (st) $('details-panel').scrollIntoView({behavior: 'smooth', block: 'start'});
-    });
-  });
+  const allStates = [...snap.states.values()].sort((a, b) => d3.ascending(a.name, b.name));
+  const select = $('state-select');
+  select.innerHTML = `<option value="">All flagged states (${fmtN(flagged.length)})</option>` +
+    allStates.map(s => `<option value="${esc(s.st)}">${esc(s.name)}${s.flagged ? ' (flagged)' : ''}</option>`).join('');
+  select.value = caseUI.selectedState || '';
 
   const clearBtn = $('clear-filter-btn');
   clearBtn.hidden = !caseUI.selectedState;
@@ -1606,6 +1671,7 @@ function initBubble() {
     const g = d.id, v = S.vals.get(g);
     if (!v) return hide();
     if (S.hover !== g) { S.hover = g; layer.selectAll('circle').attr('class', c => c.g === g ? 'hot' : null); }
+    tip.className = '';
     tip.innerHTML = `<strong>${fmtN(v.v)}</strong> ${S.mode === 'cumulative' ? 'cumulative cases' : 'cases in past 2 weeks'}<div class="meta">Week ending ${esc(fmtDate(weeks[S.idx]))}, ${esc(countyLabel(g))}</div>`;
     tip.hidden = false;
     const pad = 14, w = tip.offsetWidth, ht = tip.offsetHeight;
@@ -1652,6 +1718,12 @@ function initCases(countyRows, vmocCsv) {
   $('clear-filter-btn').addEventListener('click', () => {
     caseUI.selectedState = null;
     renderCasesView();
+    bubbleHighlight(null);
+  });
+  $('state-select').addEventListener('change', ev => {
+    caseUI.selectedState = ev.target.value || null;
+    renderCasesView();
+    bubbleHighlight(caseUI.selectedState);
   });
   caseUI.T = CM.shown[CM.shown.length - 1];
   renderCasesView();
