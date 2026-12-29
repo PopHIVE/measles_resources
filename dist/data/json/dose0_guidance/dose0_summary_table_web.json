@@ -1,6 +1,6 @@
 {
   "source_file": "dose0_guidance_google_doc.docx",
-  "n_states": 15,
+  "n_states": 16,
   "states": [
     {
       "state": "District of Columbia",
@@ -168,6 +168,25 @@
           "url": "https://content.govdelivery.com/accounts/MNMDH/bulletins/436aa19"
         }
       ]
+    },
+    {
+      "state": "Nebraska",
+      "state_fips": "31",
+      "guidance_level": "Targeted",
+      "when_to_offer_dose_zero": "Preemptive Advisory",
+      "when_to_offer_dose_zero_md": "Preemptive Advisory",
+      "guidance_url": "https://dhhs.ne.gov/han%20Documents/UPDATE12182026.pdf",
+      "guidance_link_text": "Advisory",
+      "supporting_url": null,
+      "supporting_link_text": null,
+      "guidance_links": [
+        {
+          "text": "Advisory",
+          "url": "https://dhhs.ne.gov/han%20Documents/UPDATE12182026.pdf"
+        }
+      ],
+      "supporting_links": [],
+      "counties": []
     },
     {
       "state": "New York",
