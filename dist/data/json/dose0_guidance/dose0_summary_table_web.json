@@ -1,6 +1,6 @@
 {
   "source_file": "dose0_guidance_google_doc.docx",
-  "n_states": 15,
+  "n_states": 16,
   "states": [
     {
       "state": "District of Columbia",
@@ -98,6 +98,25 @@
           "url": "https://smchd.org/health-topics/infectious-disease/measles/"
         }
       ]
+    },
+    {
+      "state": "Massachusetts",
+      "state_fips": "25",
+      "guidance_level": "Preemptive",
+      "when_to_offer_dose_zero": "Preemptive Advisory",
+      "when_to_offer_dose_zero_md": "Preemptive Advisory",
+      "guidance_url": "https://www.mass.gov/doc/clinical-advisory-national-measles-trends-and-implications-for-massachusetts-december-2026/download",
+      "guidance_link_text": "Advisory",
+      "supporting_url": null,
+      "supporting_link_text": null,
+      "guidance_links": [
+        {
+          "text": "Advisory",
+          "url": "https://www.mass.gov/doc/clinical-advisory-national-measles-trends-and-implications-for-massachusetts-december-2026/download"
+        }
+      ],
+      "supporting_links": [],
+      "counties": []
     },
     {
       "state": "Michigan",
