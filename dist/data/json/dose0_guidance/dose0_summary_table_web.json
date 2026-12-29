@@ -1,6 +1,6 @@
 {
   "source_file": "dose0_guidance_google_doc.docx",
-  "n_states": 15,
+  "n_states": 16,
   "states": [
     {
       "state": "District of Columbia",
@@ -18,6 +18,25 @@
         }
       ],
       "supporting_links": []
+    },
+    {
+      "state": "Georgia",
+      "state_fips": "13",
+      "guidance_level": "Preemptive",
+      "when_to_offer_dose_zero": "Preemptive Guidance",
+      "when_to_offer_dose_zero_md": "Preemptive Guidance",
+      "guidance_url": "https://www.gritstest.state.ga.us/docs/MMR_Vaccination_of_Infants6-11_months-announcement.pdf",
+      "guidance_link_text": "Guidance",
+      "supporting_url": null,
+      "supporting_link_text": null,
+      "guidance_links": [
+        {
+          "text": "Guidance",
+          "url": "https://www.gritstest.state.ga.us/docs/MMR_Vaccination_of_Infants6-11_months-announcement.pdf"
+        }
+      ],
+      "supporting_links": [],
+      "counties": []
     },
     {
       "state": "Illinois",
