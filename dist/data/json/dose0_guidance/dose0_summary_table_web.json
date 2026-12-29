@@ -1,7 +1,26 @@
 {
   "source_file": "dose0_guidance_google_doc.docx",
-  "n_states": 15,
+  "n_states": 16,
   "states": [
+    {
+      "state": "Alaska",
+      "state_fips": "02",
+      "guidance_level": "Preemptive",
+      "when_to_offer_dose_zero": "https://health.alaska.gov/media/stglgcpy/akphan_20261210_ongoing-measles-transmission-in-the-united-states.pdf",
+      "when_to_offer_dose_zero_md": "https://health.alaska.gov/media/stglgcpy/akphan_20261210_ongoing-measles-transmission-in-the-united-states.pdf",
+      "guidance_url": "https://health.alaska.gov/media/stglgcpy/akphan_20261210_ongoing-measles-transmission-in-the-united-states.pdf",
+      "guidance_link_text": "Advisory",
+      "supporting_url": null,
+      "supporting_link_text": null,
+      "guidance_links": [
+        {
+          "text": "Advisory",
+          "url": "https://health.alaska.gov/media/stglgcpy/akphan_20261210_ongoing-measles-transmission-in-the-united-states.pdf"
+        }
+      ],
+      "supporting_links": [],
+      "counties": []
+    },
     {
       "state": "District of Columbia",
       "guidance_level": "Preemptive",
