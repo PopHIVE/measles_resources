@@ -1581,7 +1581,7 @@ const ICON_FILL = {statewide:'#a7abb2', limited:'#fff'};
       }
     });
 
-  stateMapParts.svg.attr('aria-label', `State-level US map for week ending ${fmtDate(caseUI.T)}. ${flagged.length} states flagged with a info icon. Counties with measles cases in the past 4 weeks are shaded.`);
+  stateMapParts.svg.attr('aria-label', `State-level US map for week ending ${fmtDate(caseUI.T)}. ${flagged.length} states flagged with a info icon. Counties with 3 or more measles cases in the past 4 weeks are shaded by case count.`);
 
   const allStates = [...snap.states.values()].sort((a, b) => d3.ascending(a.name, b.name));
   const select = $('state-select');
