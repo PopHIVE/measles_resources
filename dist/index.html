@@ -16,7 +16,7 @@
   --navy:#00356b;--sky:#bedeff;--lime:#d6ef4a;--gold:#ffc232;--pink:#fecdd0;--lilac:#eadafa;
   --ink:#1c2330;--muted:#4d4d4d;--faint:#666;--line:#d7dce3;--bg2:#f4f7fb;
   --red:#d73027;--yel:#ffc232;--blu:#74add1;--nodata:#e2e2e2;
-  --state-neutral:#e6e9ef;--state-flagged:#dfe4ec;--state-selected:#cfe4ff;--county-case:#4a90d9;
+  --state-neutral:#e6e9ef;--state-flagged:#dfe4ec;--state-selected:#cfe4ff;
 }
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:16px}
@@ -158,17 +158,17 @@ path.hover{fill:none;stroke:#111;stroke-width:2px;vector-effect:non-scaling-stro
 .state-polys path.flagged{fill:var(--state-flagged);cursor:pointer}
 .state-polys path.flagged:hover{fill:#d3dce8}
 .state-polys path.selected{fill:var(--state-selected)}
-.case-counties path{fill:var(--county-case);stroke:#fff;stroke-width:.5px;vector-effect:non-scaling-stroke}
+.case-counties path{stroke:#fff;stroke-width:.5px;vector-effect:non-scaling-stroke}
 .case-states{fill:none;stroke:#7d8797;stroke-width:.8px;vector-effect:non-scaling-stroke}
 .case-counties,.case-states{pointer-events:none}
-.county-key{display:inline-block;width:14px;height:12px;border-radius:2px;background:var(--county-case);vertical-align:-1px}
+.county-legend{margin:6px 0 0}.county-legend .bin{min-width:56px}
 .lvl-key{display:inline-flex;align-items:center;gap:5px;margin-right:10px;white-space:nowrap}
 .lvl-key i{display:inline-block;width:14px;height:12px;border-radius:2px;border:1px solid rgba(0,0,0,.25)}
 path.selected-outline{fill:none;stroke:var(--navy);stroke-width:2.3px;vector-effect:non-scaling-stroke;pointer-events:none}
 .leaders line{stroke:var(--navy);stroke-width:1.1px;stroke-dasharray:2 2;opacity:.7;pointer-events:none;vector-effect:non-scaling-stroke}
 
 .caution-marker{cursor:pointer}
-.caution-marker .tri{opacity:.75}
+.caution-marker .tri{opacity:.6}
 .caution-marker:hover .tri,.caution-marker:focus-visible .tri,.caution-marker.selected .tri{opacity:1}
 .caution-marker .hit{fill:transparent}
 .caution-marker .ring{fill:none;stroke:var(--navy);stroke-width:2.2px;opacity:0;transition:opacity .12s ease}
@@ -403,19 +403,20 @@ footer a{color:#fff}
       <h3 class="map-title">States to Watch: Infant Early Dose MMR Guidance</h3>
       <div class="stats" id="cases-stats" aria-live="polite"></div>
         <div class="mapbox">
-        <svg class="map" id="map-cases" viewBox="0 0 975 610" role="group" aria-label="State-level US map with clickable info icons on states with 50 or more measles cases in the past 4 weeks or a cited public health alert. Counties with measles cases in the past 4 weeks are shaded."></svg>
+        <svg class="map" id="map-cases" viewBox="0 0 975 610" role="group" aria-label="State-level US map with clickable info icons on states with 50 or more measles cases in the past 4 weeks or a cited public health alert. Counties with 3 or more measles cases in the past 4 weeks are shaded by case count."></svg>
         <p class="status" id="cases-status">Loading state boundaries and Yale Measles Report case data…</p>
       </div>
       <div class="controls map-legend">
         <div class="rule-key" aria-label="Info icon rule">
-          <span><strong>Map icons:</strong> <svg width="14" height="13" viewBox="-12 -12 24 24" aria-hidden="true" style="vertical-align:-1px"><circle r="10.5" fill="#ffc232" stroke="#00356b" stroke-width="1.8"/><circle cx="0" cy="-4.6" r="1.4" fill="#00356b"/><rect x="-1.15" y="-1.6" width="2.3" height="7.6" rx="1.1" fill="#00356b"/></svg> state flagged for a cited <a href="https://github.com/PopHIVE/measles_resources/blob/main/dist/data/json/dose0_guidance/dose0_summary_table_web.json" target="_blank" rel="noopener">state or county advisory</a> on early MMR (dose 0)</span>
-          <span style="display:block;margin-top:4px"><i class="county-key" aria-hidden="true"></i> county with 1 or more measles cases reported in the past 4 weeks<span id="county-key-date"></span>, from the <a href="https://publichealth.jhu.edu/ivac/measles-tracker" target="_blank" rel="noopener">Johns Hopkins U.S. Measles Tracker</a></span>
+          <span><strong>Map icons:</strong> <svg width="14" height="13" viewBox="-12 -12 24 24" aria-hidden="true" style="vertical-align:-1px"><circle r="10.5" fill="#fff" stroke="#2b2b2b" stroke-width="1.8"/><circle cx="0" cy="-4.6" r="1.4" fill="#2b2b2b"/><rect x="-1.15" y="-1.6" width="2.3" height="7.6" rx="1.1" fill="#2b2b2b"/></svg> state flagged for a cited <a href="https://github.com/PopHIVE/measles_resources/blob/main/dist/data/json/dose0_guidance/dose0_summary_table_web.json" target="_blank" rel="noopener">state or county advisory</a> on early MMR (dose 0)</span>
+          <span style="display:block;margin-top:4px"><strong>County shading:</strong> measles cases reported in the past 4 weeks<span id="county-key-date"></span>, from the <a href="https://publichealth.jhu.edu/ivac/measles-tracker" target="_blank" rel="noopener">Johns Hopkins U.S. Measles Tracker</a>. Counties with 0–2 cases are unshaded.</span>
+          <div class="legend county-legend" id="county-legend" aria-label="Color scale for county measles cases"></div>
         </div>
         <div class="rule-key" aria-label="Icon definitions" style="display:block;flex-basis:100%">
           <p style="margin:0 0 6px">A state receives an icon when a state or local public health agency issues communication recommending or advising an early MMR dose (&ldquo;dose zero&rdquo;) for infants 6&ndash;11 months due to a measles outbreak. The recommendation must cover one of the following:</p>
           <ol style="margin:0;padding-left:20px">
-            <li><strong>Statewide (<svg width="26" height="24" viewBox="-12 -12 24 24" aria-hidden="true" style="vertical-align:-6px"><rect x="-9.5" y="-9.5" width="19" height="19" rx="2" fill="#f5a02b" stroke="#00356b" stroke-width="1.8"/><circle cx="0" cy="-4.6" r="1.4" fill="#00356b"/><rect x="-1.15" y="-1.6" width="2.3" height="7.6" rx="1.1" fill="#00356b"/></svg>):</strong> all infants 6&ndash;11 months in the state.</li>
-            <li><strong>Guidance for specific areas (<svg width="26" height="24" viewBox="-12 -12 24 24" aria-hidden="true" style="vertical-align:-6px"><circle r="10.5" fill="#ffe27a" stroke="#00356b" stroke-width="1.8"/><circle cx="0" cy="-4.6" r="1.4" fill="#00356b"/><rect x="-1.15" y="-1.6" width="2.3" height="7.6" rx="1.1" fill="#00356b"/></svg>):</strong> all infants 6&ndash;11 months in a specific county, region or community identified by the health department (whether named explicitly in the communication or not).</li>
+            <li><strong>Statewide (<svg width="26" height="24" viewBox="-12 -12 24 24" aria-hidden="true" style="vertical-align:-6px"><rect x="-9.5" y="-9.5" width="19" height="19" rx="2" fill="#a7abb2" stroke="#2b2b2b" stroke-width="1.8"/><circle cx="0" cy="-4.6" r="1.4" fill="#2b2b2b"/><rect x="-1.15" y="-1.6" width="2.3" height="7.6" rx="1.1" fill="#2b2b2b"/></svg>):</strong> all infants 6&ndash;11 months in the state.</li>
+            <li><strong>Guidance for specific areas (<svg width="26" height="24" viewBox="-12 -12 24 24" aria-hidden="true" style="vertical-align:-6px"><circle r="10.5" fill="#fff" stroke="#2b2b2b" stroke-width="1.8"/><circle cx="0" cy="-4.6" r="1.4" fill="#2b2b2b"/><rect x="-1.15" y="-1.6" width="2.3" height="7.6" rx="1.1" fill="#2b2b2b"/></svg>):</strong> all infants 6&ndash;11 months in a specific county, region or community identified by the health department (whether named explicitly in the communication or not).</li>
           </ol>
           <p style="margin:6px 0 0"><strong>If an area has no guidance, that doesn't mean there is no measles risk there. Decisions for an individual child should be based on local guidance and a conversation with the child's clinician.</strong></p>
         </div>
@@ -746,6 +747,11 @@ const BINS = [80, 85, 90, 95];
 const BIN_LABELS = ['Under 80%', '80–84.9%', '85–89.9%', '90–94.9%', '95% or more'];
 const BIN_COLORS = [0.12, 0.32, 0.52, 0.72, 0.93].map(t => d3.interpolateMagma(t));
 const covColor = v => BIN_COLORS[d3.bisectRight(BINS, Math.min(v, 100))];
+// County case shading: the same magma steps, more cases darker. Counties under the first break are unshaded.
+const CASE_BINS = [3, 10, 25, 50, 100];
+const CASE_BIN_LABELS = ['3–9', '10–24', '25–49', '50–99', '100 or more'];
+const CASE_COLORS = BIN_COLORS.slice().reverse();
+const caseColor = n => CASE_COLORS[d3.bisectRight(CASE_BINS, n) - 1];
 
 // ---------------------------------------------------------------------------
 // Helpers
@@ -1059,14 +1065,15 @@ function recentCounties(st) {
   return {latest, list};
 }
 
-// Shades every county with 1+ case in the past 4 weeks (county series), in flagged and unflagged states alike.
+// Shades every county with 3+ cases in the past 4 weeks (county series), in flagged and unflagged states alike.
 function shadeCaseCounties() {
   const rows = GEO.states.map(f => recentCounties(f.id));
-  const withCases = new Set(rows.flatMap(r => r.list.map(c => c.g)));
+  const cases = new Map(rows.flatMap(r => r.list.filter(c => c.n >= CASE_BINS[0]).map(c => [c.g, c.n])));
   stateMapParts.caseCounties.selectAll('path')
-    .data(GEO.counties.filter(f => withCases.has(f.id)), d => d.id)
+    .data(GEO.counties.filter(f => cases.has(f.id)), d => d.id)
     .join('path')
-    .attr('d', d => GEO.D.get(d.id));
+    .attr('d', d => GEO.D.get(d.id))
+    .style('fill', d => caseColor(cases.get(d.id)));
   const latest = rows[0] && rows[0].latest;
   $('county-key-date').textContent = latest ? ` (4 weeks ending ${fmtDate(latest)})` : '';
 }
@@ -1434,7 +1441,7 @@ function renderVmocBlock(v, autoOpen) {
 }
 
 const inlineCautionSvg = `<svg width="16" height="15" viewBox="-12 -12 24 24" aria-hidden="true" style="flex:none">` +
-  `<circle r="10.5" fill="#ffc232" stroke="#00356b" stroke-width="1.8"/><circle cx="0" cy="-4.6" r="1.4" fill="#00356b"/><rect x="-1.15" y="-1.6" width="2.3" height="7.6" rx="1.1" fill="#00356b"/></svg>`;
+  `<circle r="10.5" fill="#fff" stroke="#2b2b2b" stroke-width="1.8"/><circle cx="0" cy="-4.6" r="1.4" fill="#2b2b2b"/><rect x="-1.15" y="-1.6" width="2.3" height="7.6" rx="1.1" fill="#2b2b2b"/></svg>`;
 
 function renderStateRow(s, isOverviewMode) {
   const stateGuidanceHtml = s.stateAlerts.length
@@ -1519,18 +1526,18 @@ function renderCasesView() {
     });
 
   // Glyph: "i" info circle marks every flagged state (50+ cases in 4 weeks or a cited advisory).
-const ICON_FILL = {statewide:'#f5a02b', limited:'#ffe27a', none:'#b7dfb0'};
+const ICON_FILL = {statewide:'#a7abb2', limited:'#fff'};
   markerSel.each(function (d) {
     const g = d3.select(this);
-    const iconFill = ICON_FILL[snap.states.get(d.st)?.level] || '#ffc232';
+    const iconFill = ICON_FILL[snap.states.get(d.st)?.level] || '#fff';
     g.selectAll('.pos').remove();
     const place = (cls, dx) => g.append('g').attr('class', 'pos').attr('transform', `translate(${dx},0)`).append('g').attr('class', 'tri ' + cls);
     const addAlert = dx => {
       const t = place('tri-alert', dx);
-      if (snap.states.get(d.st)?.level === 'statewide') t.append('rect').attr('x', -10.5).attr('y', -10.5).attr('width', 21).attr('height', 21).attr('rx', 2).attr('fill', iconFill).attr('stroke', '#00356b').attr('stroke-width', 1.9);
-      else t.append('circle').attr('cy', 0).attr('r', 11.5).attr('fill', iconFill).attr('stroke', '#00356b').attr('stroke-width', 1.9);
-      t.append('circle').attr('cx', 0).attr('cy', -5).attr('r', 1.5).attr('fill', '#00356b');
-      t.append('rect').attr('x', -1.25).attr('y', -1.7).attr('width', 2.5).attr('height', 8.2).attr('rx', 1.2).attr('fill', '#00356b');
+      if (snap.states.get(d.st)?.level === 'statewide') t.append('rect').attr('x', -10.5).attr('y', -10.5).attr('width', 21).attr('height', 21).attr('rx', 2).attr('fill', iconFill).attr('stroke', '#2b2b2b').attr('stroke-width', 1.9);
+      else t.append('circle').attr('cy', 0).attr('r', 11.5).attr('fill', iconFill).attr('stroke', '#2b2b2b').attr('stroke-width', 1.9);
+      t.append('circle').attr('cx', 0).attr('cy', -5).attr('r', 1.5).attr('fill', '#2b2b2b');
+      t.append('rect').attr('x', -1.25).attr('y', -1.7).attr('width', 2.5).attr('height', 8.2).attr('rx', 1.2).attr('fill', '#2b2b2b');
     };
     addAlert(0);
     g.select('.hit').attr('r', 19).attr('cx', 0);
@@ -1758,6 +1765,8 @@ function initCases(countyRows, vmocCsv) {
 // 2. Coverage maps (shared scale)
 // ---------------------------------------------------------------------------
 function renderLegend() {
+  $('county-legend').innerHTML = '<span>Cases</span><div class="ramp">' +
+    CASE_BIN_LABELS.map((l, i) => `<div class="bin"><i style="background:${CASE_COLORS[i]}"></i><span>${l}</span></div>`).join('') + '</div>';
   $('cov-legend').innerHTML = '<span>MMR coverage</span><div class="ramp">' +
     BIN_LABELS.map((l, i) => `<div class="bin"><i style="background:${BIN_COLORS[i]}"></i><span>${esc(l)}</span></div>`).join('') +
     '<div class="bin nd"><i></i><span>No data</span></div></div>';
