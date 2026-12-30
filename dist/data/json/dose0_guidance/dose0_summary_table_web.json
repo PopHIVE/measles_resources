@@ -729,6 +729,36 @@
       ]
     },
     {
+      "state": "Washington",
+      "state_fips": "53",
+      "guidance_level": "Preemptive",
+      "when_to_offer_dose_zero": "Washington State Department of Health (https://doh.wa.gov/you-and-your-family/illness-and-disease-z/measles/measles-cases-washington-state) endorsed the recently updated AAP measles, mumps, and rubella (MMR) vaccine guidance.",
+      "when_to_offer_dose_zero_md": "Washington State Department of Health (https://doh.wa.gov/you-and-your-family/illness-and-disease-z/measles/measles-cases-washington-state) endorsed the recently updated AAP measles, mumps, and rubella (MMR) vaccine guidance.",
+      "guidance_url": "https://doh.wa.gov/you-and-your-family/illness-and-disease-z/measles/measles-cases-washington-state",
+      "guidance_link_text": "Preemptive Guidance",
+      "supporting_url": null,
+      "supporting_link_text": null,
+      "guidance_links": [
+        {
+          "text": "Preemptive Guidance",
+          "url": "https://doh.wa.gov/you-and-your-family/illness-and-disease-z/measles/measles-cases-washington-state"
+        }
+      ],
+      "supporting_links": [],
+      "counties": [
+        {
+          "fips": "53053",
+          "name": "Pierce",
+          "url": "https://tpchd.org/topics/health-advisory-updated-guidance-for-measles-mumps-and-rubella-mmr-vaccine/"
+        },
+        {
+          "fips": "53033",
+          "name": "King",
+          "url": "https://publichealthinsider.com/2026/12/28/new-confirmed-measles-case-in-king-county-child-linked-to-previously-announced-case/"
+        }
+      ]
+    },
+    {
       "state": "Wisconsin",
       "guidance_level": "Targeted",
       "when_to_offer_dose_zero": "Recommend for infants whose families or communities are likely to be exposed during the outbreak.Recommended for infants who live in or plan to spend time in jurisdictions designated as having community-wide transmission. As of December 17, no Wisconsin counties or municipalities meet this definition.",
