@@ -424,17 +424,17 @@
     {
       "state": "New Mexico",
       "state_fips": "35",
-      "guidance_level": "Preemptive",
-      "when_to_offer_dose_zero": "Preemptive Advisory",
-      "when_to_offer_dose_zero_md": "Preemptive Advisory",
-      "guidance_url": "https://www.nmhealth.org/publication/view/general/9965/",
+      "guidance_level": "Statewide",
+      "when_to_offer_dose_zero": "In response to growing measles activity across the country, the New Mexico Department of Health encourages parents and healthcare providers to follow recent American Academy of Pediatrics guidance for early use of the measles-mumps-rubella (MMR) vaccine for infants.",
+      "when_to_offer_dose_zero_md": "In response to growing measles activity across the country, the New Mexico Department of Health encourages parents and healthcare providers to follow recent American Academy of Pediatrics guidance for early use of the measles-mumps-rubella (MMR) vaccine for infants.",
+      "guidance_url": "https://www.nmhealth.org/news/vaccine/2026/12/?view=2385",
       "guidance_link_text": "Advisory",
       "supporting_url": null,
       "supporting_link_text": null,
       "guidance_links": [
         {
           "text": "Advisory",
-          "url": "https://www.nmhealth.org/publication/view/general/9965/"
+          "url": "https://www.nmhealth.org/news/vaccine/2026/12/?view=2385"
         }
       ],
       "supporting_links": [],
@@ -776,6 +776,21 @@
         {
           "fips": "56045",
           "name": "Weston"
+        },
+        {
+          "fips": "56003",
+          "name": "Big Horn",
+          "url": "https://health.wyo.gov/measles-confirmed-in-big-horn-county/"
+        },
+        {
+          "fips": "56019",
+          "name": "Johnson",
+          "url": "https://health.wyo.gov/measles-confirmed-in-johnson-county/"
+        },
+        {
+          "fips": "56033",
+          "name": "Sheridan",
+          "url": "https://health.wyo.gov/measles-confirmed-in-sheridan-county/"
         }
       ]
     }
