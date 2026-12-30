@@ -367,7 +367,7 @@
     {
       "state": "Nebraska",
       "state_fips": "31",
-      "guidance_level": "Targeted",
+      "guidance_level": "Preemptive",
       "when_to_offer_dose_zero": "Preemptive Advisory",
       "when_to_offer_dose_zero_md": "Preemptive Advisory",
       "guidance_url": "https://dhhs.ne.gov/han%20Documents/UPDATE12182026.pdf",
