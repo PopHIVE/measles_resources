@@ -535,11 +535,11 @@
       "state": "Pennsylvania",
       "state_fips": "42",
       "guidance_level": "Targeted",
-      "when_to_offer_dose_zero": "Recommend for residents of or visitors to counties the state flags for sustained community transmission: Blair, Centre, Chester, Clarion, Clinton, Dauphin, Franklin, Indiana, Jefferson, Juniata, Lancaster, Lycoming, Mercer, Mifflin, Snyder, Union, Warren, York",
-      "when_to_offer_dose_zero_md": "Recommend for residents of or visitors to [counties the state flags](https://www.pa.gov/agencies/health/newsroom/pa-department-of-health-confirms-two-additional-measles-associat) for sustained community transmission: Blair, Centre, Chester, Clarion, Clinton, Dauphin, Franklin, Indiana, Jefferson, Juniata, Lancaster, Lycoming, Mercer, Mifflin, Snyder, Union, Warren, York",
+      "when_to_offer_dose_zero": "Recommend for residents of or visitors to counties the state flags for sustained community transmission: Blair, Centre, Chester, Clarion, Clinton, Dauphin, Franklin, Indiana, Jefferson, Juniata, Lancaster, Lawrence, Lycoming, Mercer, Mifflin, Snyder, Union, Warren, York",
+      "when_to_offer_dose_zero_md": "Recommend for residents of or visitors to [counties the state flags](https://www.pa.gov/agencies/health/newsroom/pa-department-of-health-provides-statewide-update-on-measles-out27) for sustained community transmission: Blair, Centre, Chester, Clarion, Clinton, Dauphin, Franklin, Indiana, Jefferson, Juniata, Lancaster, Lawrence, Lycoming, Mercer, Mifflin, Snyder, Union, Warren, York",
       "guidance_url": "https://www.pa.gov/agencies/health/newsroom/pa-department-of-health-confirms-two-additional-measles-associat",
       "guidance_link_text": "Pennsylvania",
-      "supporting_url": "https://www.pa.gov/agencies/health/newsroom/pa-department-of-health-confirms-two-additional-measles-associat",
+      "supporting_url": "https://www.pa.gov/agencies/health/newsroom/pa-department-of-health-provides-statewide-update-on-measles-out27",
       "supporting_link_text": "counties the state flags",
       "guidance_links": [
         {
@@ -550,7 +550,7 @@
       "supporting_links": [
         {
           "text": "counties the state flags",
-          "url": "https://www.pa.gov/agencies/health/newsroom/pa-department-of-health-confirms-two-additional-measles-associat"
+          "url": "https://www.pa.gov/agencies/health/newsroom/pa-department-of-health-provides-statewide-update-on-measles-out27"
         }
       ],
       "counties": [
@@ -625,6 +625,10 @@
         {
           "fips": "42133",
           "name": "York"
+        },
+        {
+          "fips": "42073",
+          "name": "Lawrence"
         }
       ]
     },
